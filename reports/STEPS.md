@@ -27,7 +27,7 @@ and what should the business fix first?
   pip install -r requirements.txt
   ```
   *Done when:* `pip list` inside `.venv` shows pandas, SQLAlchemy and the other requirements.
-- [ ] **0.2 Install MySQL 8** (Server + Workbench) and create the database:
+- [x] **0.2 Install MySQL 8** (Server + Workbench) and create the database:
   `CREATE DATABASE olist CHARACTER SET utf8mb4;`
 - [ ] **0.3 Configure credentials:** copy `.env.example` to `.env` and fill in the MySQL login details.
   *Done when:* `git status` does not list `.env`.
