@@ -73,11 +73,11 @@ Each notebook ends with a **Key findings** cell: 3–5 bullet points, each with 
   *Answers question 1.*
 - [x] **2.3 `03_customers_retention.ipynb`:** repeat rate, cohort heatmap, RFM segments, time between orders.
   *Answers question 2.*
-- [ ] **2.4 `04_delivery_vs_satisfaction.ipynb`** (the statistics notebook). *Answers questions 3 and 4.*
-  - [ ] Mann-Whitney U test with an effect size: review score on-time vs late
-  - [ ] Chi-square test: late % by state
-  - [ ] Logistic/ordinal regression (statsmodels): bad review ~ days late + freight + price + category + items, with confidence intervals
-  - [ ] Drivers of lateness: distance, freight, weight, seller state, time of year
+- [x] **2.4 `04_delivery_vs_satisfaction.ipynb`** (the statistics notebook). *Answers questions 3 and 4.*
+  - [x] Mann-Whitney U test with an effect size: review score on-time vs late
+  - [x] Chi-square test: late % by state
+  - [x] Logistic/ordinal regression (statsmodels): bad review ~ days late + freight + price + category + items, with confidence intervals
+  - [x] Drivers of lateness: distance, freight, weight, seller state, time of year
 - [ ] **2.5 `05_sellers_and_funnel.ipynb`:** seller concentration (Lorenz curve / Gini), the sellers behind most bad reviews,
   funnel conversion by channel. *Answers questions 5 and 6.*
 - [ ] **2.6 `06_model_bad_review.ipynb`:** predict a bad review (1–2 stars). *Answers question 7.*

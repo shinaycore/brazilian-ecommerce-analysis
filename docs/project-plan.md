@@ -191,3 +191,7 @@ Add a line here after each work session: date, what was done, what's next.
   first-order experience with z-tests, by state/category/payment; 5 figures). Answers question 2. Key result: a bad first
   order lowers the 180-day return rate only slightly (1.60% vs 1.95%, p = 0.039; late 1.51% vs 1.92%, p = 0.077), so low
   retention looks structural; late delivery mainly hurts satisfaction. **Next:** `04_delivery_vs_satisfaction.ipynb`.
+- 2026-12-10: `04_delivery_vs_satisfaction.ipynb` done (Mann-Whitney + Cliff's delta, chi-square + Cramér's V, logistic
+  regression with controls + average marginal effects, ordinal robustness check, lateness drivers model; 5 figures).
+  Answers questions 3 and 4: bad-review odds 5.1× at 1–3 days late, 44.5× at 8–14 days after controls; distance (10.3×
+  beyond 2,000 km) and tight promises drive lateness. **Next:** `05_sellers_and_funnel.ipynb`.
