@@ -102,7 +102,7 @@ Each notebook ends with a **Key findings** cell: 3–5 bullet points, each with 
   Components app shell, Tabler icons, Inter + JetBrains Mono, light/dark toggle.
 - [x] **4.2 Add global filters** in the sidebar (date range, state, category), kept in the URL and applied on every page.
 - [ ] **4.3 Build the pages:**
-  - [x] Executive Summary (landing page): 5 findings with numbers and recommendations, linked to their pages
+  - [x] Executive Summary (landing page): 6 findings with numbers and recommendations, linked to their pages
   - [x] Overview: KPI cards with MoM change (count-up animation), revenue trend with a range slider and event markers, top categories
   - [ ] Customers: cohort heatmap, RFM treemap (click a segment to filter the table), repeat-purchase funnel
   - [ ] Delivery & Satisfaction: days late vs review score, review distribution, stats test cards, a lateness-threshold slider

@@ -122,7 +122,7 @@ Structure: `dashboard/app.py` (Dash `use_pages=True`), `dashboard/pages/*.py`, `
 
 | Page | Contents | Interaction / animation |
 |---|---|---|
-| **Executive Summary** (landing page) | 5 headline findings, each with a number and a recommendation, linking to the page that proves it | Cards fade in |
+| **Executive Summary** (landing page) | 6 headline findings, each with a number and a recommendation, linking to the page that proves it | Cards fade in |
 | **Overview** | KPI cards (revenue, orders, average order value, customers, average review, on-time %) with MoM change; revenue trend; top categories | KPI numbers count up on load; trend line has a range slider |
 | **Customers** | Cohort retention heatmap; RFM segment treemap; repeat-purchase funnel | Click a segment to filter the customer table |
 | **Delivery & Satisfaction** | Days late vs average review score; review distribution on-time vs late; statistical test results shown as cards | Slider for the lateness threshold updates every chart |
