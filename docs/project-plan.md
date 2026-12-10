@@ -25,7 +25,7 @@ and what should the business fix first?
   pip install -r requirements.txt
   ```
 - [x] Install **MySQL 8** (Server + Workbench) and create the database: `CREATE DATABASE olist CHARACTER SET utf8mb4;`
-- [ ] Copy `.env.example` to `.env` and fill in the MySQL login details (`.env` is git-ignored)
+- [x] Copy `.env.example` to `.env` and fill in the MySQL login details (`.env` is git-ignored)
 - [x] Download both Kaggle datasets and unzip every CSV into `data/raw/`:
   - https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce (9 CSVs)
   - https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist (2 CSVs)
@@ -160,3 +160,5 @@ Add a line here after each work session: date, what was done, what's next.
   Power BI will be installed on a different laptop later. **Next:** decide how to continue before MySQL is available.
 - 2026-12-10: MySQL 8.4.9 (LTS) was already installed on this laptop as the `MySQL84` service; created the `olist`
   database (utf8mb4). `.env` created from the template. **Next:** fill in the MySQL password in `.env` and test the connection.
+- 2026-12-10: `.env` filled in; Python connects to MySQL (`olist`, utf8mb4) through SQLAlchemy + PyMySQL. Phase 0 is done
+  except Power BI, which is deferred to the other laptop (needed only in Phase 5). **Next:** Phase 1.1, `sql/01_schema.sql`.
