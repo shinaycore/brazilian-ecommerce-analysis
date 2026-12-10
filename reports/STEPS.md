@@ -78,7 +78,7 @@ Each notebook ends with a **Key findings** cell: 3–5 bullet points, each with 
   - [x] Chi-square test: late % by state
   - [x] Logistic/ordinal regression (statsmodels): bad review ~ days late + freight + price + category + items, with confidence intervals
   - [x] Drivers of lateness: distance, freight, weight, seller state, time of year
-- [ ] **2.5 `05_sellers_and_funnel.ipynb`:** seller concentration (Lorenz curve / Gini), the sellers behind most bad reviews,
+- [x] **2.5 `05_sellers_and_funnel.ipynb`:** seller concentration (Lorenz curve / Gini), the sellers behind most bad reviews,
   funnel conversion by channel. *Answers questions 5 and 6.*
 - [ ] **2.6 `06_model_bad_review.ipynb`:** predict a bad review (1–2 stars). *Answers question 7.*
   - [ ] Build features from information known **at or before delivery** only (no review text or dates); compute the

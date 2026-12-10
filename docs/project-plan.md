@@ -195,3 +195,8 @@ Add a line here after each work session: date, what was done, what's next.
   regression with controls + average marginal effects, ordinal robustness check, lateness drivers model; 5 figures).
   Answers questions 3 and 4: bad-review odds 5.1× at 1–3 days late, 44.5× at 8–14 days after controls; distance (10.3×
   beyond 2,000 km) and tight promises drive lateness. **Next:** `05_sellers_and_funnel.ipynb`.
+- 2026-12-10: `05_sellers_and_funnel.ipynb` done (Lorenz/Gini, excess bad reviews per seller, Spearman late vs bad,
+  funnel with a timing-bias check, channel chi-square + Wilson CIs, business/lead types; 4 figures). Answers questions
+  5 and 6: Gini 0.79, top 10% of sellers = 67% of revenue; 10 highest-excess sellers cause more excess bad reviews than
+  all 39 high-rate sellers; paid search and direct traffic convert best (~6.3% of leads sell), email/social worst.
+  **Next:** `06_model_bad_review.ipynb`.
