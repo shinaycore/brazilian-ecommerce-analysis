@@ -182,3 +182,6 @@ Add a line here after each work session: date, what was done, what's next.
 - 2026-12-10: Phase 1.8 done: `sql/04_procedures.sql` with `sp_kpis_between(start, end)`: headline KPIs for any date
   range plus the previous period of the same length, with input validation (SIGNAL). Matches `v_monthly_kpis`; callable
   from Python. **Phase 1 complete.** **Next:** Phase 2, notebook `01_data_quality.ipynb`.
+- 2026-12-10: Phase 2 started. `notebooks/01_data_quality.ipynb` done (missing values, duplicates, skew/outliers,
+  timestamp order, date coverage; 3 figures in `reports/figures/`). Added `src/viz.py`, a shared chart style.
+  **Next:** `02_eda_business_overview.ipynb`.
