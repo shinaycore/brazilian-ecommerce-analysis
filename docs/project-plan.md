@@ -185,3 +185,5 @@ Add a line here after each work session: date, what was done, what's next.
 - 2026-12-10: Phase 2 started. `notebooks/01_data_quality.ipynb` done (missing values, duplicates, skew/outliers,
   timestamp order, date coverage; 3 figures in `reports/figures/`). Added `src/viz.py`, a shared chart style.
   **Next:** `02_eda_business_overview.ipynb`.
+- 2026-12-10: `02_eda_business_overview.ipynb` done (growth, Black Friday, weekday × hour, category Pareto, states and
+  freight burden, payments and instalments; 6 figures). Answers question 1. **Next:** `03_customers_retention.ipynb`.
