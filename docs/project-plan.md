@@ -74,7 +74,7 @@ Each view must show real SQL skill (CTEs, window functions, CASE, date maths). T
 | `v_seller_perf` | Per seller: revenue, orders, average review, late %, rank, revenue decile | `DENSE_RANK`, `NTILE(10)` |
 | `v_funnel` | Leads → closed deals by origin channel, conversion %, days to close, and whether the seller went on to sell | LEFT JOIN funnel → sellers → items |
 
-- [ ] Optional: a stored procedure `sp_kpis_between(start_date, end_date)` that returns headline KPIs for any period
+- [x] Optional: a stored procedure `sp_kpis_between(start_date, end_date)` that returns headline KPIs for any period
 
 ## Phase 2: Python analysis (`notebooks/`)
 
@@ -179,3 +179,6 @@ Add a line here after each work session: date, what was done, what's next.
   `order_items`. Headlines: repeat buyers 3.0%; month-1 retention under 0.6% in every cohort checked; late orders 6.8%;
   18 of 74 categories = 81% of revenue; top 10% of sellers = 67% of revenue and 62% of bad reviews; 55% of signed sellers
   never sold. **Next:** optional `sp_kpis_between`, or Phase 2 notebooks.
+- 2026-12-10: Phase 1.8 done: `sql/04_procedures.sql` with `sp_kpis_between(start, end)`: headline KPIs for any date
+  range plus the previous period of the same length, with input validation (SIGNAL). Matches `v_monthly_kpis`; callable
+  from Python. **Phase 1 complete.** **Next:** Phase 2, notebook `01_data_quality.ipynb`.

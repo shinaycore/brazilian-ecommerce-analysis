@@ -62,7 +62,7 @@ and what should the business fix first?
   - [x] `v_category_perf`: revenue rank and Pareto cumulative %, share of bad reviews
   - [x] `v_seller_perf`: revenue, late %, `DENSE_RANK`, `NTILE(10)` decile
   - [x] `v_funnel`: leads → closed deals → sellers who went on to sell, by channel
-- [ ] **1.8 (Optional)** Stored procedure `sp_kpis_between(start_date, end_date)` that returns headline KPIs for any period.
+- [x] **1.8 (Optional)** Stored procedure `sp_kpis_between(start_date, end_date)` that returns headline KPIs for any period.
 
 ## Phase 2: Python analysis (`notebooks/`)
 
