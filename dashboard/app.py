@@ -98,6 +98,7 @@ app.layout = dmc.MantineProvider(
     [
         dcc.Location(id="url", refresh="callback-nav"),
         dcc.Store(id="filters", data=data.DEFAULT_FILTERS),
+        dcc.Store(id="ui-noop"),  # dummy output for browser-only callbacks
         dmc.AppShell(
             [header, navbar, dmc.AppShellMain(dmc.Container(dash.page_container, size="xl", px={"base": 0, "sm": "md"}))],
             id="appshell", header={"height": 60}, padding="lg",
@@ -157,6 +158,24 @@ def sync_filters(search, months, states, cats, current_filters):
 def reset_filters(_):
     d = data.DEFAULT_FILTERS
     return [f"{d['start']}-01", f"{d['end']}-01"], [], []
+
+
+# Close a filter dropdown after each pick. Mantine's MultiSelect stays open by design (for picking several items in a
+# row); here one pick is usually the intent. The callback runs in the browser (clientside, no server round-trip) and
+# sends the input an Escape key, which is how Mantine itself closes the dropdown. Picking more is one click away.
+app.clientside_callback(
+    """
+    function(states, cats) {
+        const id = window.dash_clientside.callback_context.triggered_id;
+        const input = id && document.getElementById(id);
+        if (input) {
+            input.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}));
+        }
+        return window.dash_clientside.no_update;
+    }
+    """,
+    Output("ui-noop", "data"), Input("f-states", "value"), Input("f-cats", "value"), prevent_initial_call=True,
+)
 
 
 @callback(Output("f-states", "placeholder"), Output("f-cats", "placeholder"),
