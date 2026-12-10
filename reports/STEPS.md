@@ -53,15 +53,15 @@ and what should the business fix first?
 - [x] **1.5 Fix the reference data:** build `geo_zip` (average lat/lng per zip prefix) and fill in the 2 untranslated categories by hand.
 - [x] **1.6 Create the clean views:** `v_orders_clean` (delivered orders + derived fields), `v_reviews_latest`
   (latest review per order), `v_products_en` (English category names).
-- [ ] **1.7 Create the analysis views** in `sql/03_analysis_views.sql`, one at a time, checking each result:
-  - [ ] `v_order_facts`: one row per order, with days late and seller–customer distance (haversine)
-  - [ ] `v_monthly_kpis`: revenue, orders, AOV, new customers, MoM % (`LAG`), running total (`SUM() OVER`)
-  - [ ] `v_cohort_retention`: first-purchase month × months since first purchase
-  - [ ] `v_rfm`: recency, frequency, monetary with `NTILE(5)` scores and segment labels
-  - [ ] `v_delivery_sla`: on-time %, average days late and average review score by state / month / category
-  - [ ] `v_category_perf`: revenue rank and Pareto cumulative %, share of bad reviews
-  - [ ] `v_seller_perf`: revenue, late %, `DENSE_RANK`, `NTILE(10)` decile
-  - [ ] `v_funnel`: leads → closed deals → sellers who went on to sell, by channel
+- [x] **1.7 Create the analysis views** in `sql/03_analysis_views.sql`, one at a time, checking each result:
+  - [x] `v_order_facts`: one row per order, with days late and seller–customer distance (haversine)
+  - [x] `v_monthly_kpis`: revenue, orders, AOV, new customers, MoM % (`LAG`), running total (`SUM() OVER`)
+  - [x] `v_cohort_retention`: first-purchase month × months since first purchase
+  - [x] `v_rfm`: recency, frequency, monetary with `NTILE(5)` scores and segment labels
+  - [x] `v_delivery_sla`: on-time %, average days late and average review score by state / month / category
+  - [x] `v_category_perf`: revenue rank and Pareto cumulative %, share of bad reviews
+  - [x] `v_seller_perf`: revenue, late %, `DENSE_RANK`, `NTILE(10)` decile
+  - [x] `v_funnel`: leads → closed deals → sellers who went on to sell, by channel
 - [ ] **1.8 (Optional)** Stored procedure `sp_kpis_between(start_date, end_date)` that returns headline KPIs for any period.
 
 ## Phase 2: Python analysis (`notebooks/`)

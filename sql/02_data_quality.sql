@@ -414,7 +414,8 @@ LEFT JOIN category_translation t ON t.product_category_name = p.product_category
 --    298 orders took over 60 days: real outliers, kept but capped in charts.
 -- F2 9 zero-value payments (vouchers), 2 with 0 instalments, 3 'not_defined': negligible.
 -- F3 99.7% of orders: amount paid = items + freight (within 1 BRL). 232 paid more,
---    most likely instalment interest. -> Revenue = item price + freight from order_items.
+--    most likely instalment interest. -> Money comes from order_items, not payments:
+--    revenue = item prices, with freight kept separate (see 03_analysis_views.sql).
 -- F4 4 products weigh 0 g -> treated as missing weight.
 -- F5 42 geolocation points (21 zip prefixes) fall outside Brazil -> dropped before
 --    averaging in geo_zip.

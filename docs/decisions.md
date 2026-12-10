@@ -42,3 +42,16 @@ Based on profiling the raw CSVs:
   off only while the tables are truncated, because MySQL refuses to truncate a table that a foreign key points to.
 - Hand-added translations: `pc_gamer` → `pc_gamer`, `portateis_cozinha_e_preparadores_de_alimentos` →
   `portable_kitchen_food_preparers`.
+
+## Analysis views (`sql/03_analysis_views.sql`)
+- **Revenue = item prices** (product sales). Freight is a separate column, because it pays the carrier; `order_total` = revenue + freight.
+  Money comes from `order_items`, not `order_payments`, which include instalment interest.
+- Orders = delivered orders only; trend views use the 2017-01 to 2018-08 window.
+- An order's **main seller and category** come from its most expensive item (1.3% of orders have several sellers); its
+  **payment type** comes from its largest payment.
+- RFM: recency and monetary use `NTILE(5)`; **frequency uses fixed bands** (1 order / 2 / 3+), because 97% of people have
+  one order and `NTILE` would split identical people at random. Recency is measured from 2018-09-01.
+- Distance uses the haversine formula, written out so it can be explained; it matches MySQL's `ST_Distance_Sphere`
+  (São Paulo → Rio: 360.5 km both ways).
+- The views are nested (for example `v_monthly_kpis` reads `v_order_facts`), so heavy ones take 10–25 s. That's fine for
+  notebooks; the dashboard reads Parquet exports instead (Phase 3).

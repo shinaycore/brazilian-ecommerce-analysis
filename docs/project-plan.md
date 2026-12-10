@@ -175,3 +175,7 @@ Add a line here after each work session: date, what was done, what's next.
   Brazil dropped), `v_orders_clean` (96,470 delivered orders, 6.8% late), `v_reviews_latest` (one review per order,
   98,673), `v_products_en` (unknown category kept). First signal: late orders average 2.27★ and 62.4% bad reviews, vs
   4.29★ and 9.2% on time. **Next:** 1.7 analysis views in `sql/03_analysis_views.sql`.
+- 2026-12-10: Phase 1.7 done: 8 analysis views in `sql/03_analysis_views.sql`, each checked for grain and reconciled to
+  `order_items`. Headlines: repeat buyers 3.0%; month-1 retention under 0.6% in every cohort checked; late orders 6.8%;
+  18 of 74 categories = 81% of revenue; top 10% of sellers = 67% of revenue and 62% of bad reviews; 55% of signed sellers
+  never sold. **Next:** optional `sp_kpis_between`, or Phase 2 notebooks.
