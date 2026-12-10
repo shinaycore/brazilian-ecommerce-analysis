@@ -1,0 +1,90 @@
+"""Reusable building blocks, so every page looks and behaves the same."""
+import dash_mantine_components as dmc
+from dash import dcc, html
+from dash_iconify import DashIconify
+
+GRAPH_CONFIG = {
+    "displaylogo": False,
+    "modeBarButtonsToRemove": ["select2d", "lasso2d", "autoScale2d", "toggleSpikelines"],
+    "toImageButtonOptions": {"format": "png", "scale": 2},  # the camera button downloads a sharp PNG
+}
+
+
+def icon(name: str, size: int = 18, **kwargs) -> DashIconify:
+    """A Tabler icon, e.g. icon('chart-line')."""
+    return DashIconify(icon=f"tabler:{name}", width=size, height=size, **kwargs)
+
+
+def page_header(title: str, subtitle: str, icon_name: str, right=None) -> dmc.Group:
+    return dmc.Group(
+        [
+            dmc.Group([
+                dmc.ThemeIcon(icon(icon_name, 22), size=44, radius="md", variant="light"),
+                html.Div([dmc.Title(title, order=2), dmc.Text(subtitle, c="dimmed", size="sm")]),
+            ], gap="md", wrap="nowrap"),
+            right,
+        ],
+        justify="space-between", align="center", mb="lg", className="fade-in",
+    )
+
+
+def count_up(value: float, text: str, fmt: str) -> html.Span:
+    """A number that counts up when it appears (assets/countup.js). The final text is rendered by the server,
+    so it is correct even without JavaScript or for users who prefer reduced motion."""
+    return html.Span(text, className="countup kpi-value", **{"data-value": value, "data-format": fmt})
+
+
+def kpi_card(label: str, value: float, text: str, fmt: str, icon_name: str,
+             delta: float | None = None, delta_label: str = "", good_when_up: bool = True,
+             delta_fmt: str = "{:+.1f}%") -> dmc.Card:
+    """delta_fmt sets the unit of the change: '{:+.1f}%' (percent change), '{:+.1f} pts', '{:+.2f}★'."""
+    badge = None
+    if delta is not None:
+        up = delta >= 0
+        good = up == good_when_up
+        badge = dmc.Badge(
+            delta_fmt.format(delta), variant="light", color="teal" if good else "red",
+            leftSection=icon("arrow-up-right" if up else "arrow-down-right", 12), size="sm",
+        )
+    return dmc.Card(
+        [
+            dmc.Group([icon(icon_name, 16, className="kpi-icon"), dmc.Text(label, size="xs", c="dimmed", fw=500, truncate=True)],
+                      gap=6, wrap="nowrap"),
+            html.Div(count_up(value, text, fmt), className="kpi-number"),
+            dmc.Group([badge, dmc.Text(delta_label, size="xs", c="dimmed")], gap=6) if badge else
+            dmc.Text(delta_label, size="xs", c="dimmed"),
+        ],
+        className="card-hover fade-in",
+    )
+
+
+def chart_card(title: str, graph_id: str, insight_id: str | None = None, height: int = 340,
+               controls=None, note: str | None = None, csv_id: str | None = None) -> dmc.Card:
+    """A titled card with an insight line (filled by a callback), the chart, optional controls and a CSV button."""
+    header_right = []
+    if controls is not None:
+        header_right.append(controls)
+    if csv_id:
+        header_right.append(dmc.Tooltip(
+            dmc.ActionIcon(icon("download", 16), id=csv_id, variant="subtle", color="gray", size="lg",
+                           **{"aria-label": f"Download data for {title} as CSV"}),
+            label="Download CSV", withArrow=True))
+        header_right.append(dcc.Download(id=f"{csv_id}-file"))
+    return dmc.Card(
+        [
+            dmc.Group([dmc.Text(title, fw=650, size="md"), dmc.Group(header_right, gap="xs")],
+                      justify="space-between", align="center", wrap="nowrap"),
+            dmc.Text(id=insight_id, size="sm", c="dimmed", mt=2, className="insight") if insight_id else None,
+            dcc.Loading(
+                dcc.Graph(id=graph_id, config=GRAPH_CONFIG, style={"height": height}),
+                custom_spinner=dmc.Skeleton(height=height, radius="md"), delay_show=150, overlay_style={},
+            ),
+            dmc.Text(note, size="xs", c="dimmed", mt="xs") if note else None,
+        ],
+        className="card-hover fade-in",
+    )
+
+
+def fixed_badge(text: str = "Not affected by filters") -> dmc.Badge:
+    """Marks a chart built from a pre-aggregated view that the global filters can't change."""
+    return dmc.Badge(text, variant="outline", color="gray", size="sm", leftSection=icon("lock", 12))

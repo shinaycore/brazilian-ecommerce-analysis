@@ -1,0 +1,119 @@
+/* Gruvbox theme tokens. Keep in step with dashboard/theme.py (SURFACE). */
+:root[data-mantine-color-scheme="light"] {
+  --gb-bg: #f2e5bc;
+  --gb-card: #f9f5d7;
+  --gb-card-2: #ebdbb2;
+  --gb-border: #d5c4a1;
+  --gb-text: #3c3836;
+  --gb-muted: #7c6f64;
+  --gb-accent: #af3a03;
+  /* Gruvbox "faded" accents: readable as text on the light background */
+  --gb-red: #9d0006; --gb-orange: #af3a03; --gb-blue: #076678;
+  --gb-purple: #8f3f71; --gb-yellow: #b57614; --gb-aqua: #427b58;
+}
+:root[data-mantine-color-scheme="dark"] {
+  --gb-bg: #1d2021;
+  --gb-card: #282828;
+  --gb-card-2: #32302f;
+  --gb-border: #3c3836;
+  --gb-text: #ebdbb2;
+  --gb-muted: #a89984;
+  --gb-accent: #fe8019;
+  /* Gruvbox "bright" accents: readable as text on the dark background */
+  --gb-red: #fb4934; --gb-orange: #fe8019; --gb-blue: #83a598;
+  --gb-purple: #d3869b; --gb-yellow: #fabd2f; --gb-aqua: #8ec07c;
+}
+
+/* Map Gruvbox onto Mantine's own variables, so every component follows the theme. */
+:root[data-mantine-color-scheme] {
+  --mantine-color-body: var(--gb-bg);
+  --mantine-color-text: var(--gb-text);
+  --mantine-color-dimmed: var(--gb-muted);
+  --mantine-color-default: var(--gb-card);
+  --mantine-color-default-hover: var(--gb-card-2);
+  --mantine-color-default-border: var(--gb-border);
+  --app-shell-border-color: var(--gb-border);
+}
+/* While the page loads (before Mantine sets the scheme), use Gruvbox's background, not Mantine's grey */
+html[data-mantine-color-scheme="loading"].dark { background-color: #1d2021 !important; }
+
+.mantine-Card-root,
+.mantine-AppShell-header,
+.mantine-AppShell-navbar,
+.mantine-Popover-dropdown,
+.mantine-Combobox-dropdown {
+  background-color: var(--gb-card);
+  border-color: var(--gb-border);
+}
+.mantine-Input-input { background-color: var(--gb-card-2); border-color: var(--gb-border); }
+
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-feature-settings: "cv11", "ss01";  /* Inter: single-storey a, open digits */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Numbers: monospace with tabular figures, so digits line up and don't jiggle while counting up */
+.kpi-number { margin: 6px 0 4px; }
+.kpi-value {
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-icon { color: var(--gb-muted); }
+.tabular { font-variant-numeric: tabular-nums; }
+
+.insight { line-height: 1.45; }
+.insight strong { color: var(--gb-text); font-weight: 600; }
+
+/* ---- Motion: short and purposeful (150-250 ms, ease-out) ---- */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+.fade-in { animation: fade-up 220ms ease-out both; }
+/* Cards in a grid appear one after another */
+.mantine-SimpleGrid-root > .fade-in:nth-child(2) { animation-delay: 40ms; }
+.mantine-SimpleGrid-root > .fade-in:nth-child(3) { animation-delay: 80ms; }
+.mantine-SimpleGrid-root > .fade-in:nth-child(4) { animation-delay: 120ms; }
+.mantine-SimpleGrid-root > .fade-in:nth-child(5) { animation-delay: 160ms; }
+.mantine-SimpleGrid-root > .fade-in:nth-child(6) { animation-delay: 200ms; }
+
+.card-hover { transition: transform 150ms ease-out, box-shadow 150ms ease-out, border-color 150ms ease-out; }
+.card-hover:hover { transform: translateY(-2px); border-color: var(--gb-accent); }
+
+a.finding-card { text-decoration: none; color: inherit; display: block; height: 100%; }
+a.finding-card:focus-visible { outline: 2px solid var(--gb-accent); outline-offset: 3px; border-radius: 16px; }
+
+/* Plotly modebar blends with the card */
+.js-plotly-plot .modebar { background: transparent !important; }
+.js-plotly-plot .modebar-btn path { fill: var(--gb-muted) !important; }
+
+/* Respect the system "reduce motion" setting: no movement, instant changes */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  .card-hover:hover { transform: none; }
+}
+
+/* Accent tags and recommendation boxes (Executive summary): the colour comes from one Gruvbox token per finding */
+.tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 9px; border-radius: 999px;
+  font-size: 11px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.reco {
+  border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 12px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--gb-card-2));
+}
+.reco-title { color: var(--accent); font-weight: 650; font-size: 13px; display: flex; gap: 6px; align-items: center; }
+.accent-link { color: var(--accent); font-weight: 550; font-size: 14px; }
+.acc-red { --accent: var(--gb-red); }       .acc-orange { --accent: var(--gb-orange); }
+.acc-blue { --accent: var(--gb-blue); }     .acc-purple { --accent: var(--gb-purple); }
+.acc-yellow { --accent: var(--gb-yellow); } .acc-aqua { --accent: var(--gb-aqua); }

@@ -224,3 +224,7 @@ Add a line here after each work session: date, what was done, what's next.
   `manifest.json` to `data/processed/` (5.2 MB): a slim filterable `orders` table, the 7 analysis views, city/state
   coordinates and the model outputs. Checked: revenue, order counts and rates match the database; all keys join.
   Notebook 06 now also saves the model metrics and SHAP importance. **Next:** Phase 4, the Dash dashboard.
+- 2026-12-10: Phase 4 stage 1: Dash app shell (Mantine 9 / React 19), Gruvbox light/dark theme following the OS with a
+  toggle, Tabler icons, Inter + JetBrains Mono, sidebar filters kept in the URL (shareable links), count-up KPIs,
+  skeleton loaders, reduced-motion support. Pages: Executive summary, Overview, Methodology. **Next:** Customers,
+  Delivery & Satisfaction, Geography, Sellers & Funnel, Model & What-if.

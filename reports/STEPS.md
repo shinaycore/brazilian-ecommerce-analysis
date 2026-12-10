@@ -97,19 +97,19 @@ Each notebook ends with a **Key findings** cell: 3–5 bullet points, each with 
 
 ## Phase 4: Plotly Dash web dashboard (`dashboard/`)
 
-- [ ] **4.1 Scaffold the app:** `app.py` (`use_pages=True`), `pages/`, `data.py` (cached Parquet loaders), `theme.py`
+- [x] **4.1 Scaffold the app:** `app.py` (`use_pages=True`), `pages/`, `data.py` (cached Parquet loaders), `theme.py`
   (Gruvbox light/dark: Mantine theme + Plotly templates), `components.py`, `assets/style.css`; Dash Mantine
   Components app shell, Tabler icons, Inter + JetBrains Mono, light/dark toggle.
-- [ ] **4.2 Add global filters** in the sidebar (date range, state, category), kept in the URL and applied on every page.
+- [x] **4.2 Add global filters** in the sidebar (date range, state, category), kept in the URL and applied on every page.
 - [ ] **4.3 Build the pages:**
-  - [ ] Executive Summary (landing page): 5 findings with numbers and recommendations, linked to their pages
-  - [ ] Overview: KPI cards with MoM change (count-up animation), revenue trend with a range slider and event markers, top categories
+  - [x] Executive Summary (landing page): 5 findings with numbers and recommendations, linked to their pages
+  - [x] Overview: KPI cards with MoM change (count-up animation), revenue trend with a range slider and event markers, top categories
   - [ ] Customers: cohort heatmap, RFM treemap (click a segment to filter the table), repeat-purchase funnel
   - [ ] Delivery & Satisfaction: days late vs review score, review distribution, stats test cards, a lateness-threshold slider
   - [ ] Geography: animated monthly Brazil map (play/pause), seller → customer flows, click a state to cross-filter
   - [ ] Sellers & Funnel: seller Pareto, revenue-vs-review scatter, lead funnel, bar-chart race of categories
   - [ ] Model & What-if: PR curve, SHAP importance, risk distribution, what-if sliders → projected impact
-  - [ ] Methodology: architecture, data caveats, tests used, "data as of" date
+  - [x] Methodology: architecture, data caveats, tests used, "data as of" date
 - [ ] **4.4 Polish:** an insight line on every chart, CSV/PNG export, transitions and skeleton loaders, reduced-motion
   support, phone layout.
 - [ ] **4.5 Tests and CI:** pytest (every page loads, main callbacks run), GitHub Actions on every push, Lighthouse score.

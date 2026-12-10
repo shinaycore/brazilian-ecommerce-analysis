@@ -99,3 +99,11 @@ Based on profiling the raw CSVs:
 - **Tabler icons** (via dash-iconify), **Inter** + **JetBrains Mono** fonts, **dash-ag-grid** tables.
 - Extras agreed beyond the original plan: an Executive Summary landing page, a Methodology page, insight lines and event
   markers on charts, filters in the URL, CSV/PNG export, tests with GitHub Actions, and a Lighthouse score.
+- Dash Mantine Components 3 runs on Mantine 9 and needs **React 19**; Dash 4.5 defaults to React 18, so `app.py` sets
+  the React version before creating the app.
+- The theme **follows the operating system's light/dark setting** until the user toggles it; the choice is then kept
+  in the browser (localStorage).
+- The filter controls, the filter store and the URL are synchronised by **one callback** (Dash rejects two callbacks
+  that feed each other); `ctx.triggered_id` tells whether the URL or a control changed.
+- Month-over-month KPIs flag that **August 2018 is incomplete**: orders placed late in August were often still in
+  transit when the data ends, which makes August look worse than it was, most of all for distant states.
