@@ -21,6 +21,17 @@ def load(name: str) -> pd.DataFrame:
 
 
 @lru_cache(maxsize=1)
+def brazil_states() -> dict:
+    """State borders for maps (simplified by src/simplify_geojson.py). Each feature's id is the state code."""
+    return json.loads((Path(__file__).resolve().parent / "geo" / "brazil_states.json").read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def state_names() -> dict:
+    return {f["id"]: f["properties"]["name"] for f in brazil_states()["features"]}
+
+
+@lru_cache(maxsize=1)
 def manifest() -> dict:
     return json.loads((DATA_DIR / "manifest.json").read_text(encoding="utf-8"))
 
