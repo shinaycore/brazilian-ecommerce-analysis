@@ -1,0 +1,156 @@
+# Project Plan: Olist E-Commerce Analytics
+
+The end-to-end build plan. Work through the phases in order and tick the boxes as each item is finished and committed.
+
+**Central question:** about 97% of Olist customers never place a second order. What drives poor customer experience,
+and what should the business fix first?
+
+**Supporting questions**
+1. How has the business grown (revenue, orders, average order value), and where does revenue come from (categories, states, sellers)?
+2. How bad is retention, and does it differ by cohort, state, category or payment type?
+3. How much does late delivery hurt review scores, and is the effect statistically significant after controlling for other factors?
+4. What makes a delivery late (seller-to-customer distance, freight, product weight, seller state, time of year)?
+5. Which sellers drive most revenue, and which drive most of the bad reviews?
+6. Which lead channels in the marketing funnel bring in sellers who actually sell?
+7. Can we predict a bad review (1–2 stars) or a late delivery early enough to act on it, and what would acting be worth?
+
+---
+
+## Phase 0: Setup (Windows)
+
+- [ ] Install **Python 3.11+**, then create a virtual environment and install the requirements:
+  ```
+  python -m venv .venv
+  .venv\Scripts\activate
+  pip install -r requirements.txt
+  ```
+- [ ] Install **MySQL 8** (Server + Workbench) and create the database: `CREATE DATABASE olist CHARACTER SET utf8mb4;`
+- [ ] Copy `.env.example` to `.env` and fill in the MySQL login details (`.env` is git-ignored)
+- [ ] Download both Kaggle datasets and unzip every CSV into `data/raw/`:
+  - https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce (9 CSVs)
+  - https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist (2 CSVs)
+- [ ] Install **Power BI Desktop** and **MySQL Connector/NET** (Power BI needs it to connect to MySQL)
+
+## Phase 1: MySQL (the base everything reads from)
+
+### 1.1 Schema: `sql/01_schema.sql`
+Write explicit `CREATE TABLE` statements with proper data types, primary keys, foreign keys and indexes on join columns.
+
+| Table | Primary key | Notes |
+|---|---|---|
+| `customers` | `customer_id` | `customer_id` is **one per order**; `customer_unique_id` is the real person. Always count people with `customer_unique_id`. |
+| `orders` | `order_id` | 8 statuses; 5 timestamps (purchase, approved, carrier, delivered, estimated) |
+| `order_items` | (`order_id`, `order_item_id`) | One row per item; `price` and `freight_value` are per item |
+| `order_payments` | (`order_id`, `payment_sequential`) | An order can have several payments (vouchers + card) |
+| `order_reviews` | surrogate key | `review_id` is **not unique**, and some orders have more than one review. Keep the latest review per order in a view. |
+| `products` | `product_id` | Source columns are misspelled (`product_name_lenght`): rename them to `..._length` |
+| `sellers` | `seller_id` | |
+| `geolocation` | none (raw) | Many rows per zip prefix. Build `geo_zip` (average lat/lng per zip prefix) for joins. |
+| `category_translation` | `product_category_name` | The CSV header may start with a BOM. Two categories have no translation, so fill them in by hand. |
+| `mkt_leads` | `mql_id` | Marketing funnel: about 8k leads |
+| `mkt_closed_deals` | `mql_id` | 842 deals; joins to `sellers` on `seller_id` |
+
+### 1.2 Load: `src/load_to_mysql.py`
+- Load the CSVs with pandas + SQLAlchemy (`pymysql`). This is more reliable on Windows than `LOAD DATA LOCAL INFILE`.
+- Parse timestamps, convert empty strings to NULL, and print row counts per table so they can be checked against the CSVs.
+- Make it idempotent: truncate and reload, so it can be re-run safely.
+
+### 1.3 Cleaning and data quality: `sql/02_data_quality.sql`
+- Row counts, orphan keys, duplicate checks, NULL profile per column, impossible timestamps (delivered before purchase)
+- **Date range:** data before 2017-01 and after 2018-08 is very sparse. Use **2017-01-01 to 2018-08-31** for trend analysis and document why.
+- Clean views: `v_orders_clean` (delivered orders + derived fields), `v_reviews_latest`, `v_products_en` (English category names)
+
+### 1.4 Analysis views: `sql/03_analysis_views.sql`
+Each view must show real SQL skill (CTEs, window functions, CASE, date maths). These views also feed Python, Dash and Power BI.
+
+| View | What it shows | SQL techniques |
+|---|---|---|
+| `v_order_facts` | One row per order: customer, revenue, freight, items, payment type, instalments, review score, purchase→delivery days, **days late** (delivered − estimated), seller–customer distance (km) | Multi-table joins, aggregation before joining, haversine formula |
+| `v_monthly_kpis` | Monthly revenue, orders, average order value, new customers, MoM % growth, running total | `LAG`, `SUM() OVER` |
+| `v_cohort_retention` | Customers by first-purchase month × months since first purchase | CTE + `MIN() OVER (PARTITION BY ...)`, `TIMESTAMPDIFF` |
+| `v_rfm` | Recency, frequency and monetary value per customer, with `NTILE(5)` scores and segment labels | `NTILE`, CASE |
+| `v_delivery_sla` | On-time %, average days late and average review score, by state / month / category | Conditional aggregation |
+| `v_category_perf` | Revenue, orders, average review and share of bad reviews per category, with a revenue rank and a Pareto cumulative % | `RANK`, `SUM() OVER (ORDER BY ...)` |
+| `v_seller_perf` | Per seller: revenue, orders, average review, late %, rank, revenue decile | `DENSE_RANK`, `NTILE(10)` |
+| `v_funnel` | Leads → closed deals by origin channel, conversion %, days to close, and whether the seller went on to sell | LEFT JOIN funnel → sellers → items |
+
+- [ ] Optional: a stored procedure `sp_kpis_between(start_date, end_date)` that returns headline KPIs for any period
+
+## Phase 2: Python analysis (`notebooks/`)
+
+Every notebook reads from MySQL through a shared helper `src/db.py` (`get_engine()`, `read_sql(query)`), not from the CSVs.
+End each notebook with a **"Key findings"** markdown cell of 3–5 bullet points with numbers.
+
+| Notebook | Content |
+|---|---|
+| `01_data_quality.ipynb` | Missing values, duplicates, outliers (price, freight, delivery days), the reasoning behind the date-range choice |
+| `02_eda_business_overview.ipynb` | Growth trends, seasonality (Black Friday 2017), category and state Pareto, payment behaviour |
+| `03_customers_retention.ipynb` | Repeat rate, cohort heatmap, RFM segments, time between orders for the repeat buyers |
+| `04_delivery_vs_satisfaction.ipynb` | **The statistics notebook:** review score on-time vs late (Mann-Whitney U + effect size), late % by state (chi-square), ordinal/logistic regression of a bad review on days late, controlling for freight, price, category and number of items (statsmodels), with confidence intervals |
+| `05_sellers_and_funnel.ipynb` | Seller concentration (Lorenz curve / Gini), the sellers behind most bad reviews, funnel conversion by channel |
+| `06_model_bad_review.ipynb` | Classification model (see below) |
+
+### Model: predict a bad review (score 1–2)
+- **Avoid leakage:** use only information known **at or before delivery**. Never use review text or review dates.
+- Features: days late, delivery days, estimated delivery days, distance, freight ratio (freight ÷ price), number of items, number of sellers in the order, category, customer state, seller's historical late rate (computed from **past orders only**), payment type, instalments
+- Use a **time-based split** (train on earlier months, test on later months), not a random split.
+- Compare models: logistic regression baseline → Random Forest → gradient boosting (sklearn `HistGradientBoostingClassifier`).
+- Metrics: PR-AUC, recall at a fixed precision, and calibration. Accuracy alone is misleading because the classes are imbalanced.
+- **SHAP** for global and per-order explanations.
+- **Business translation:** "Contacting the top 10% highest-risk orders before delivery would reach X% of bad reviews." Estimate the value under clearly stated assumptions, which the Excel model then explores.
+- Save the trained model to `models/` with `joblib`, plus the test-set predictions for the dashboard.
+
+## Phase 3: Export for the dashboard: `src/export_views.py`
+- Query each analysis view from MySQL and save it as **Parquet** in `data/processed/`.
+- Commit the Parquet files (they're small aggregates), so the deployed dashboard needs no database.
+
+## Phase 4: Python web dashboard (Plotly Dash): `dashboard/`
+
+Structure: `dashboard/app.py` (Dash `use_pages=True`), `dashboard/pages/*.py`, `dashboard/data.py` (cached Parquet loaders), `dashboard/assets/style.css`.
+Use `dash-bootstrap-components` for the layout and one consistent theme.
+
+**Global filters** (in a sidebar, stored in `dcc.Store` and applied on every page): date range, customer state, product category.
+
+| Page | Contents | Interaction / animation |
+|---|---|---|
+| **Overview** | KPI cards (revenue, orders, average order value, customers, average review, on-time %) with MoM change; revenue trend; top categories | KPI numbers count up on load; trend line has a range slider |
+| **Customers** | Cohort retention heatmap; RFM segment treemap; repeat-purchase funnel | Click a segment to filter the customer table |
+| **Delivery & Satisfaction** | Days late vs average review score; review distribution on-time vs late; statistical test results shown as cards | Slider for the lateness threshold updates every chart |
+| **Geography** | Brazil map of orders/revenue by state and city; seller → customer flows | **Animated monthly map** (`animation_frame`) with play/pause; click a state to cross-filter |
+| **Sellers & Funnel** | Seller Pareto, seller scatter (revenue vs review), lead funnel by channel | Animated bar-chart race of top categories over time |
+| **Model & What-if** | Model performance (PR curve), SHAP importance, risk score distribution | **What-if sliders** (late-delivery reduction %, retention uplift) → projected impact |
+
+- Smooth transitions: `fig.update_layout(transition={"duration": 500})` plus `dcc.Loading` spinners
+- Deploy to **Render** (free web service, `gunicorn dashboard.app:server`), then put the live link in the README
+
+## Phase 5: Power BI: `powerbi/olist_executive.pbix`
+
+Connect to **MySQL** (not CSVs), so the report shows the database connection.
+
+- **Star schema:** `fact_order_items` (grain: one row per item) plus `fact_orders`, with `dim_date` (built in DAX or Power Query), `dim_customer`, `dim_seller`, `dim_product`, `dim_geo`
+- **DAX measures:** Total Revenue, Orders, AOV, Revenue MoM %, Revenue YTD, On-time %, Avg Review, % Bad Reviews, Repeat Customer %, Revenue Pareto %
+- **Report pages:**
+  1. Executive summary (KPI cards, trend, map)
+  2. Sales deep-dive (category / state drill-down, decomposition tree)
+  3. Delivery & customer experience
+  4. Seller performance (drill-through page per seller)
+- Use bookmarks and a navigation bar, slicers synced across pages, tooltip pages, and conditional formatting.
+- Save screenshots in `powerbi/screenshots/` and record a short GIF for the README. "Publish to web" needs a work account, so share the .pbix file instead.
+
+## Phase 6: Excel what-if model (optional): `excel/olist_whatif_model.xlsx`
+- An **Inputs** sheet: baseline orders, AOV, bad-review rate, repeat rate, late %, and assumptions (e.g. how much a bad review lowers repurchase probability)
+- A **Model** sheet that uses formulas only, no hard-coded numbers
+- **Scenarios:** Scenario Manager or a data table for "late deliveries −10% / −25% / −50%"; Goal Seek for "what reduction in late deliveries reaches X extra revenue?"
+- Pivot table + pivot chart from an exported summary table; named ranges; data validation on inputs
+
+## Phase 7: Findings and polish
+- [ ] `reports/findings.md`: a one-page executive memo with 3–5 findings, each with a number and a recommendation
+- [ ] README: screenshots/GIFs, live dashboard link, key findings, how to run, architecture diagram (MySQL → Python → Parquet → Dash; MySQL → Power BI)
+- [ ] Resume bullet points (with numbers) and a LinkedIn post draft
+
+---
+
+## Progress log
+Add a line here after each work session: date, what was done, what's next.
+
+- 2026-12-10: Dataset and stack chosen, repo scaffolded, plan written. **Next:** Phase 0 setup on the Windows PC.

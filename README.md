@@ -30,7 +30,7 @@ docs/          design notes
 
 ## Status
 
-🚧 In progress. Dataset and stack are chosen; analysis scope is being designed.
+🚧 In progress. See the [project plan](docs/project-plan.md) for phases and progress.
 
 ## Data
 

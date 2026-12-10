@@ -21,3 +21,6 @@ Thumbs.db
 
 # Office lock files
 ~$*
+
+# Trained models (re-create them with notebooks/06)
+models/
