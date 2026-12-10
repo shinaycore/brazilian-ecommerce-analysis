@@ -1,17 +1,30 @@
-pandas
-numpy
-sqlalchemy
-pymysql
-python-dotenv
-pyarrow
-scipy
-statsmodels
-scikit-learn
-shap
-matplotlib
-seaborn
-plotly
-dash
-dash-bootstrap-components
-gunicorn
-jupyter
+# Pinned to the versions tested with Python 3.12 (December 2026).
+
+# Data handling
+pandas==3.1.2
+numpy==2.5.5
+pyarrow==26.0.1
+
+# Database (MySQL)
+sqlalchemy==2.1.10
+pymysql==1.2.4
+python-dotenv==1.2.4
+
+# Statistics and modelling
+scipy==1.18.1
+statsmodels==0.15.0
+scikit-learn==1.10.0
+shap==0.54.1
+
+# Charts
+matplotlib==3.11.2
+seaborn==0.13.2
+plotly==7.2.0
+
+# Dashboard and deployment
+dash==4.5.2
+dash-bootstrap-components==2.0.4
+gunicorn==27.0.1
+
+# Notebooks
+jupyter==1.1.1
