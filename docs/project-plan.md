@@ -162,3 +162,5 @@ Add a line here after each work session: date, what was done, what's next.
   database (utf8mb4). `.env` created from the template. **Next:** fill in the MySQL password in `.env` and test the connection.
 - 2026-12-10: `.env` filled in; Python connects to MySQL (`olist`, utf8mb4) through SQLAlchemy + PyMySQL. Phase 0 is done
   except Power BI, which is deferred to the other laptop (needed only in Phase 5). **Next:** Phase 1.1, `sql/01_schema.sql`.
+- 2026-12-10: Phase 1.1 done: profiled the CSVs and wrote `sql/01_schema.sql` (11 tables, 8 foreign keys, 4 CHECK
+  constraints); it runs cleanly twice. Schema decisions added to `docs/decisions.md`. **Next:** 1.2 `src/db.py`.

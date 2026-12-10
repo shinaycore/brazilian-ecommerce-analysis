@@ -21,3 +21,16 @@ Maven Fuzzy Factory (a course dataset that many people use).
 ## Deployment
 - The Dash app runs on Render and reads Parquet files exported from the MySQL views
 - Power BI is shared as the .pbix file, screenshots and a GIF ("Publish to web" needs a work account)
+
+## MySQL schema (`sql/01_schema.sql`)
+Based on profiling the raw CSVs:
+- IDs are `CHAR(32)`; zip prefixes are `CHAR(5)` because they have leading zeros; money is `DECIMAL(10,2)`, which is exact,
+  unlike `FLOAT`; timestamps are `DATETIME`, because `TIMESTAMP` would convert them by time zone.
+- `order_reviews`: `review_id` is not unique, and some orders have several reviews, but the (`review_id`, `order_id`)
+  pair is unique. So the table has a surrogate key plus `UNIQUE (review_id, order_id)`.
+- `mkt_closed_deals.seller_id` has **no foreign key** to `sellers`: 462 of the 842 signed sellers never made a sale, so
+  they are not in `sellers`. That gap is a funnel finding, not a data error.
+- `products.product_category_name` keeps its foreign key to `category_translation`; the loader adds the 2 categories
+  that have no translation.
+- `geolocation` has no foreign keys: 157 customer and 7 seller zip prefixes are missing from it, and it has many rows per prefix.
+- `CHECK` constraints (enforced since MySQL 8.0.16) on order status, payment type, review score 1–5 and non-negative amounts.

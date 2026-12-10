@@ -38,7 +38,7 @@ and what should the business fix first?
 
 ## Phase 1: MySQL (the base everything reads from)
 
-- [ ] **1.1 Write the schema** in `sql/01_schema.sql`: explicit `CREATE TABLE` statements for all 11 tables, with
+- [x] **1.1 Write the schema** in `sql/01_schema.sql`: explicit `CREATE TABLE` statements for all 11 tables, with
   data types, primary keys, foreign keys and indexes on join columns. Points to watch:
   - `order_reviews` needs a surrogate key, because `review_id` is not unique
   - in `products`, rename the misspelled `..._lenght` columns to `..._length`
