@@ -84,3 +84,18 @@ Based on profiling the raw CSVs:
   its customers are. 50 small cities (56 orders) have no coordinates.
 - Model outputs (predictions, metrics, SHAP importance) are written to `models/` by notebook 06 and copied without order
   IDs; the model itself stays out of git. All Parquet files are committed (5.2 MB in total, zstd-compressed).
+
+## Dashboard design (Phase 4)
+- **Dash Mantine Components instead of dash-bootstrap-components** (changed 2026-12-10, agreed with the owner): a
+  modern app shell, and a built-in light/dark toggle that remembers the choice and doesn't flash the wrong theme on load.
+  Chart callbacks listen to the toggle's `computedColorScheme` and restyle their figures.
+- **Gruvbox theme** in both modes. Gruvbox's own accents fail a colour-blind/legibility check for chart marks (too light
+  in dark mode, blue and aqua too grey), so chart colours keep the Gruvbox hues but adjust lightness and chroma in OKLCH
+  until they pass. Validated with the dataviz palette checker on both surfaces:
+  - dark (surface `#32302f`): `#009298` blue, `#d65d0e` orange, `#649e67` aqua, `#b16286` purple, `#c88b05` yellow
+  - light (surface `#f9f5d7`): `#01889f`, `#af3a03`, `#327e52`, `#8f3f71`, `#af7107`
+  - Colour-blind separation is in the 6–8 "floor" band, so charts with several series always carry direct labels.
+  - Sequential (heatmaps): light `#7ab8b3 → #0b5f66`, dark `#2f7a78 → #a6dccf`. Red is reserved for "bad/late".
+- **Tabler icons** (via dash-iconify), **Inter** + **JetBrains Mono** fonts, **dash-ag-grid** tables.
+- Extras agreed beyond the original plan: an Executive Summary landing page, a Methodology page, insight lines and event
+  markers on charts, filters in the URL, CSV/PNG export, tests with GitHub Actions, and a Lighthouse score.

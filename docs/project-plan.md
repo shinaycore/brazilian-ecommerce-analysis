@@ -106,21 +106,36 @@ End each notebook with a **"Key findings"** markdown cell of 3–5 bullet points
 
 ## Phase 4: Python web dashboard (Plotly Dash): `dashboard/`
 
-Structure: `dashboard/app.py` (Dash `use_pages=True`), `dashboard/pages/*.py`, `dashboard/data.py` (cached Parquet loaders), `dashboard/assets/style.css`.
-Use `dash-bootstrap-components` for the layout and one consistent theme.
+Structure: `dashboard/app.py` (Dash `use_pages=True`), `dashboard/pages/*.py`, `dashboard/data.py` (cached Parquet loaders),
+`dashboard/theme.py` (colours, Mantine theme, Plotly templates), `dashboard/components.py`, `dashboard/assets/style.css`.
+
+**Look and feel** (decided 2026-12-10, see `docs/decisions.md`):
+- **Dash Mantine Components** (app shell, built-in light/dark toggle without a flash on load), **dash-iconify** with
+  **Tabler** icons, **dash-ag-grid** for tables
+- **Gruvbox** theme in light and dark mode, switchable by the user; chart colours are Gruvbox hues tuned to pass a
+  colour-blind check in both modes
+- Fonts: **Inter** (text, tabular figures) and **JetBrains Mono** (KPI numbers)
+- Motion: short (150–200 ms) ease-out transitions, KPI count-up, skeleton loaders, all switched off for users who
+  prefer reduced motion
 
 **Global filters** (in a sidebar, stored in `dcc.Store` and applied on every page): date range, customer state, product category.
 
 | Page | Contents | Interaction / animation |
 |---|---|---|
+| **Executive Summary** (landing page) | 5 headline findings, each with a number and a recommendation, linking to the page that proves it | Cards fade in |
 | **Overview** | KPI cards (revenue, orders, average order value, customers, average review, on-time %) with MoM change; revenue trend; top categories | KPI numbers count up on load; trend line has a range slider |
 | **Customers** | Cohort retention heatmap; RFM segment treemap; repeat-purchase funnel | Click a segment to filter the customer table |
 | **Delivery & Satisfaction** | Days late vs average review score; review distribution on-time vs late; statistical test results shown as cards | Slider for the lateness threshold updates every chart |
 | **Geography** | Brazil map of orders/revenue by state and city; seller → customer flows | **Animated monthly map** (`animation_frame`) with play/pause; click a state to cross-filter |
 | **Sellers & Funnel** | Seller Pareto, seller scatter (revenue vs review), lead funnel by channel | Animated bar-chart race of top categories over time |
 | **Model & What-if** | Model performance (PR curve), SHAP importance, risk score distribution | **What-if sliders** (late-delivery reduction %, retention uplift) → projected impact |
+| **Methodology** | Architecture (MySQL → Python → Parquet → Dash), data caveats, statistical tests, "data as of" date | – |
 
-- Smooth transitions: `fig.update_layout(transition={"duration": 500})` plus `dcc.Loading` spinners
+- Every chart carries a one-line insight; trend charts mark events (Black Friday 2017, the Feb–Mar 2018 delivery crisis)
+- Filters are kept in the URL, so a link opens the same view; filtered data downloads as CSV, charts as PNG
+- Smooth transitions on bar/scatter charts and skeleton loaders while data loads
+- Tests: pytest loads every page and runs the main callbacks; GitHub Actions runs them on every push; Lighthouse score in
+  the README
 - Deploy to **Render** (free web service, `gunicorn dashboard.app:server`), then put the live link in the README
 
 ## Phase 5: Power BI: `powerbi/olist_executive.pbix`
