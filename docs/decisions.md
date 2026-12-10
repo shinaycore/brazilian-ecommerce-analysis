@@ -107,3 +107,23 @@ Based on profiling the raw CSVs:
   that feed each other); `ctx.triggered_id` tells whether the URL or a control changed.
 - Month-over-month KPIs flag that **August 2018 is incomplete**: orders placed late in August were often still in
   transit when the data ends, which makes August look worse than it was, most of all for distant states.
+- **Which charts follow the filters.** Pages rebuild their numbers from `orders.parquet` with the filters applied
+  (cohorts, sellers, geography, delivery). Two things are fixed and carry a lock badge: the model results (notebook
+  06's test months) and the lead funnel (the marketing data has no order dates or customer states). RFM segments are
+  scored on each customer's whole history; the filters choose which customers are shown.
+- **Live statistics on the Delivery page.** Mann-Whitney U with Cliff's delta and chi-square with Cramér's V are run
+  on the filtered orders at the chosen lateness threshold; at 1 day they reproduce notebook 04. The adjusted odds
+  ratios need the full regression, so they are shown as a fixed table from the notebook.
+- **Map borders.** Plotly has no Brazilian state borders, so the map uses IBGE borders from
+  `codeforamerica/click_that_hood`, simplified from 3.4 MB to 79 KB with Douglas-Peucker (`src/simplify_geojson.py`,
+  tolerance ~3 km). Animation frames reuse the first frame's borders. Orders and revenue are coloured on a log scale;
+  on a linear one São Paulo (40,399 orders vs 40 in Roraima) makes every other state the same colour.
+- **Small integer types are widened on load.** The exports store counts as int8/int16; NumPy arithmetic on them
+  overflows silently (it turned paid search's 6.3% conversion into 0.01%), so `dashboard/data.py` converts them to
+  int64 when it reads a file.
+- **What-ifs instead of a retention slider.** The plan listed "late-delivery reduction" and "retention uplift"
+  sliders. Retention is ~0.5% in every cohort (notebook 03), so a retention slider would mostly show its own
+  assumption. The Model page has instead (1) contacting the riskiest X% of orders, with cost and prevention rate as
+  sliders (defaults from notebook 06), and (2) making X% of late deliveries on time, labelled as an association.
+- **Treemap clicks select, not zoom** (`assets/treemap.js`): Plotly zooms into a clicked tile unless a handler
+  cancels it, which also cancels the click event, so the script passes the click to Dash itself.

@@ -128,7 +128,7 @@ Structure: `dashboard/app.py` (Dash `use_pages=True`), `dashboard/pages/*.py`, `
 | **Delivery & Satisfaction** | Days late vs average review score; review distribution on-time vs late; statistical test results shown as cards | Slider for the lateness threshold updates every chart |
 | **Geography** | Brazil map of orders/revenue by state and city; seller → customer flows | **Animated monthly map** (`animation_frame`) with play/pause; click a state to cross-filter |
 | **Sellers & Funnel** | Seller Pareto, seller scatter (revenue vs review), lead funnel by channel | Animated bar-chart race of top categories over time |
-| **Model & What-if** | Model performance (PR curve), SHAP importance, risk score distribution | **What-if sliders** (late-delivery reduction %, retention uplift) → projected impact |
+| **Model & What-if** | Model performance (PR curve), SHAP importance, risk score distribution | **What-if sliders** (contact the riskiest X% of orders; make X% of late deliveries on time) → projected impact |
 | **Methodology** | Architecture (MySQL → Python → Parquet → Dash), data caveats, statistical tests, "data as of" date | – |
 
 - Every chart carries a one-line insight; trend charts mark events (Black Friday 2017, the Feb–Mar 2018 delivery crisis)
@@ -228,3 +228,9 @@ Add a line here after each work session: date, what was done, what's next.
   toggle, Tabler icons, Inter + JetBrains Mono, sidebar filters kept in the URL (shareable links), count-up KPIs,
   skeleton loaders, reduced-motion support. Pages: Executive summary, Overview, Methodology. **Next:** Customers,
   Delivery & Satisfaction, Geography, Sellers & Funnel, Model & What-if.
+- 2026-12-10: Phase 4 stage 2: the five remaining pages. Customers (cohorts, RFM treemap that filters an AG Grid
+  table), Delivery & Satisfaction (lateness-threshold slider; live Mann-Whitney and chi-square tests), Geography
+  (animated monthly state map, click a state to filter, seller → customer routes), Sellers & Funnel (Lorenz/Gini,
+  excess-bad-review scatter, lead funnel, category bar-chart race), Model & What-if (PR curves, SHAP, two what-ifs).
+  Every page checked against notebooks 03–06 and in both themes. Fixed a silent int8 overflow in the data loader.
+  **Next:** 4.4 polish, 4.5 tests and CI.
