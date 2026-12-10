@@ -187,3 +187,7 @@ Add a line here after each work session: date, what was done, what's next.
   **Next:** `02_eda_business_overview.ipynb`.
 - 2026-12-10: `02_eda_business_overview.ipynb` done (growth, Black Friday, weekday × hour, category Pareto, states and
   freight burden, payments and instalments; 6 figures). Answers question 1. **Next:** `03_customers_retention.ipynb`.
+- 2026-12-10: `03_customers_retention.ipynb` done (repeat rate, cohort heatmap, time to 2nd order, RFM, return rate by
+  first-order experience with z-tests, by state/category/payment; 5 figures). Answers question 2. Key result: a bad first
+  order lowers the 180-day return rate only slightly (1.60% vs 1.95%, p = 0.039; late 1.51% vs 1.92%, p = 0.077), so low
+  retention looks structural; late delivery mainly hurts satisfaction. **Next:** `04_delivery_vs_satisfaction.ipynb`.

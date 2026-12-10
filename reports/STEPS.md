@@ -71,7 +71,7 @@ Each notebook ends with a **Key findings** cell: 3–5 bullet points, each with 
 - [x] **2.1 `01_data_quality.ipynb`:** missing values, duplicates, outliers (price, freight, delivery days), the reasoning behind the date range.
 - [x] **2.2 `02_eda_business_overview.ipynb`:** growth trends, seasonality (Black Friday 2017), category and state Pareto, payment behaviour.
   *Answers question 1.*
-- [ ] **2.3 `03_customers_retention.ipynb`:** repeat rate, cohort heatmap, RFM segments, time between orders.
+- [x] **2.3 `03_customers_retention.ipynb`:** repeat rate, cohort heatmap, RFM segments, time between orders.
   *Answers question 2.*
 - [ ] **2.4 `04_delivery_vs_satisfaction.ipynb`** (the statistics notebook). *Answers questions 3 and 4.*
   - [ ] Mann-Whitney U test with an effect size: review score on-time vs late
