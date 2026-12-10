@@ -164,3 +164,5 @@ Add a line here after each work session: date, what was done, what's next.
   except Power BI, which is deferred to the other laptop (needed only in Phase 5). **Next:** Phase 1.1, `sql/01_schema.sql`.
 - 2026-12-10: Phase 1.1 done: profiled the CSVs and wrote `sql/01_schema.sql` (11 tables, 8 foreign keys, 4 CHECK
   constraints); it runs cleanly twice. Schema decisions added to `docs/decisions.md`. **Next:** 1.2 `src/db.py`.
+- 2026-12-10: Phase 1.2 done: `src/db.py` with `get_engine()` (one cached engine, `.env` found from any folder) and
+  `read_sql()` (parameterised queries). Test with `python -m src.db`. **Next:** 1.3 `src/load_to_mysql.py`.

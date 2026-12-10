@@ -44,7 +44,7 @@ and what should the business fix first?
   - in `products`, rename the misspelled `..._lenght` columns to `..._length`
   - `geolocation` has no key, because it holds many rows per zip prefix
   - the script must be safe to re-run
-- [ ] **1.2 Write the DB helper** `src/db.py` with `get_engine()` and `read_sql(query)`, reading credentials from `.env`.
+- [x] **1.2 Write the DB helper** `src/db.py` with `get_engine()` and `read_sql(query)`, reading credentials from `.env`.
 - [ ] **1.3 Write the loader** `src/load_to_mysql.py`: pandas + SQLAlchemy (`pymysql`); parse timestamps, convert
   empty strings to NULL, strip the BOM from the category translation header; truncate and reload, so it can be re-run safely.
   *Done when:* the printed row counts match the CSV row counts for every table.
