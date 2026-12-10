@@ -166,3 +166,5 @@ Add a line here after each work session: date, what was done, what's next.
   constraints); it runs cleanly twice. Schema decisions added to `docs/decisions.md`. **Next:** 1.2 `src/db.py`.
 - 2026-12-10: Phase 1.2 done: `src/db.py` with `get_engine()` (one cached engine, `.env` found from any folder) and
   `read_sql()` (parameterised queries). Test with `python -m src.db`. **Next:** 1.3 `src/load_to_mysql.py`.
+- 2026-12-10: Phase 1.3 done: `src/load_to_mysql.py` loads all 11 tables (~1.46M rows, ~50s); row counts match every
+  CSV and a second run gives the same counts. **Next:** 1.4 `sql/02_data_quality.sql`.

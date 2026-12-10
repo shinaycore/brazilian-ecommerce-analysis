@@ -34,3 +34,11 @@ Based on profiling the raw CSVs:
   that have no translation.
 - `geolocation` has no foreign keys: 157 customer and 7 seller zip prefixes are missing from it, and it has many rows per prefix.
 - `CHECK` constraints (enforced since MySQL 8.0.16) on order status, payment type, review score 1–5 and non-negative amounts.
+
+## Loading (`src/load_to_mysql.py`)
+- pandas + SQLAlchemy instead of `LOAD DATA LOCAL INFILE`: it works on any Windows setup without server flags, and
+  the type fixes are written in Python next to the load.
+- Tables load parents first, with foreign key checks **on**, so a broken reference fails the load. The checks are switched
+  off only while the tables are truncated, because MySQL refuses to truncate a table that a foreign key points to.
+- Hand-added translations: `pc_gamer` → `pc_gamer`, `portateis_cozinha_e_preparadores_de_alimentos` →
+  `portable_kitchen_food_preparers`.

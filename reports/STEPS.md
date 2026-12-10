@@ -45,7 +45,7 @@ and what should the business fix first?
   - `geolocation` has no key, because it holds many rows per zip prefix
   - the script must be safe to re-run
 - [x] **1.2 Write the DB helper** `src/db.py` with `get_engine()` and `read_sql(query)`, reading credentials from `.env`.
-- [ ] **1.3 Write the loader** `src/load_to_mysql.py`: pandas + SQLAlchemy (`pymysql`); parse timestamps, convert
+- [x] **1.3 Write the loader** `src/load_to_mysql.py`: pandas + SQLAlchemy (`pymysql`); parse timestamps, convert
   empty strings to NULL, strip the BOM from the category translation header; truncate and reload, so it can be re-run safely.
   *Done when:* the printed row counts match the CSV row counts for every table.
 - [ ] **1.4 Run the data-quality checks** in `sql/02_data_quality.sql`: row counts, orphan keys, duplicates, a NULL profile
