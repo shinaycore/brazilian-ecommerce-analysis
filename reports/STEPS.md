@@ -80,15 +80,15 @@ Each notebook ends with a **Key findings** cell: 3–5 bullet points, each with 
   - [x] Drivers of lateness: distance, freight, weight, seller state, time of year
 - [x] **2.5 `05_sellers_and_funnel.ipynb`:** seller concentration (Lorenz curve / Gini), the sellers behind most bad reviews,
   funnel conversion by channel. *Answers questions 5 and 6.*
-- [ ] **2.6 `06_model_bad_review.ipynb`:** predict a bad review (1–2 stars). *Answers question 7.*
-  - [ ] Build features from information known **at or before delivery** only (no review text or dates); compute the
+- [x] **2.6 `06_model_bad_review.ipynb`:** predict a bad review (1–2 stars). *Answers question 7.*
+  - [x] Build features from information known **at the review request** only (earlier of delivery and estimate) (no review text or dates); compute the
     seller's historical late rate from **past orders only**
-  - [ ] Time-based train/test split (earlier months → later months)
-  - [ ] Logistic regression baseline → Random Forest → `HistGradientBoostingClassifier`
-  - [ ] Evaluate with PR-AUC, recall at a fixed precision and calibration (not accuracy)
-  - [ ] SHAP: global importance and per-order explanations
-  - [ ] Business translation: "Contacting the top 10% riskiest orders reaches X% of bad reviews", worth Y under stated assumptions
-  - [ ] Save the model to `models/` with `joblib`, plus the test-set predictions
+  - [x] Time-based train/test split (earlier months → later months)
+  - [x] Logistic regression baseline → Random Forest → `HistGradientBoostingClassifier`
+  - [x] Evaluate with PR-AUC, recall at a fixed precision and calibration (not accuracy)
+  - [x] SHAP: global importance and per-order explanations
+  - [x] Business translation: "Contacting the top 10% riskiest orders reaches X% of bad reviews", worth Y under stated assumptions
+  - [x] Save the model to `models/` with `joblib`, plus the test-set predictions
 
 ## Phase 3: Export for the dashboard
 

@@ -55,3 +55,21 @@ Based on profiling the raw CSVs:
   (São Paulo → Rio: 360.5 km both ways).
 - The views are nested (for example `v_monthly_kpis` reads `v_order_facts`), so heavy ones take 10–25 s. That's fine for
   notebooks; the dashboard reads Parquet exports instead (Phase 3).
+
+## Statistics and model (notebooks 04–06)
+- Review scores are compared with **rank-based tests** (Mann-Whitney U, Cliff's delta), because stars are ordered
+  categories. With ~96k orders almost everything is significant, so every test reports an **effect size**.
+- Chi-square by state combines AC, AP and RR (under 100 orders each) so every expected count is at least 5.
+- Channel comparisons in the funnel use only **sellers signed before July 2018**: deals run until November 2018 but sales
+  data ends in August, so later signings never had time to sell.
+- **The model predicts at the review request, not at delivery** (a change from the plan's "at or before delivery").
+  The data shows the request goes out at the earlier of delivery and the estimated date: 74% of late orders are reviewed
+  before the parcel arrives. Features are limited to what is known then: `is_late`, days early, days in transit up to
+  the request; never the final days late or total delivery time. The 263 reviews written before the request are excluded.
+- **Seller history uses past orders only**: an as-of join (`merge_asof`) on deliveries completed before the order was
+  placed, shrunk towards the training-period late rate with a weight of 20 orders.
+- Tree models get categories through **`TargetEncoder`** (cross-fitted), not the booster's native categorical support,
+  because SHAP's TreeExplainer gives non-additive explanations for native categorical splits (checked: gap 10.4 vs 0.0).
+- Train on purchases from January 2017 to March 2018, test on April to August 2018; gradient boosting settings are tuned
+  on January to March 2018 inside the training period. The three models tie (PR-AUC 0.31–0.32); gradient boosting is
+  kept, and logistic regression would be an equally valid production choice.

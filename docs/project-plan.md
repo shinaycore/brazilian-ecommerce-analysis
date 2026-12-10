@@ -91,7 +91,7 @@ End each notebook with a **"Key findings"** markdown cell of 3–5 bullet points
 | `06_model_bad_review.ipynb` | Classification model (see below) |
 
 ### Model: predict a bad review (score 1–2)
-- **Avoid leakage:** use only information known **at or before delivery**. Never use review text or review dates.
+- **Avoid leakage:** use only information known **when the review request goes out** (the earlier of delivery and the estimated date; see `docs/decisions.md`). Never use review text or review dates.
 - Features: days late, delivery days, estimated delivery days, distance, freight ratio (freight ÷ price), number of items, number of sellers in the order, category, customer state, seller's historical late rate (computed from **past orders only**), payment type, instalments
 - Use a **time-based split** (train on earlier months, test on later months), not a random split.
 - Compare models: logistic regression baseline → Random Forest → gradient boosting (sklearn `HistGradientBoostingClassifier`).
@@ -200,3 +200,8 @@ Add a line here after each work session: date, what was done, what's next.
   5 and 6: Gini 0.79, top 10% of sellers = 67% of revenue; 10 highest-excess sellers cause more excess bad reviews than
   all 39 high-rate sellers; paid search and direct traffic convert best (~6.3% of leads sell), email/social worst.
   **Next:** `06_model_bad_review.ipynb`.
+- 2026-12-10: `06_model_bad_review.ipynb` done (prediction moment = review request, found in the data; seller late
+  history via an as-of join; time-based split; LR vs RF vs HistGradientBoosting; PR-AUC, recall at 50% precision,
+  calibration; at-dispatch comparison; SHAP; targeting vs the "contact every late order" rule; value under stated
+  assumptions; model saved to `models/`). Answers question 7: PR-AUC 0.31 vs 0.10 baseline; top 10% of orders hold 37%
+  of bad reviews. **Phase 2 complete. Next:** Phase 3, `src/export_views.py`.
