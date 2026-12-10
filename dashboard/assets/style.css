@@ -165,3 +165,4 @@ a.finding-card:focus-visible { outline: 2px solid var(--gb-accent); outline-offs
 .num-cell { text-align: right; font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 .num-text { font-family: "JetBrains Mono", ui-monospace, monospace; }
 .test-card { background: var(--gb-card-2); }
+.kpi-value.small { font-size: 1.15rem; }
