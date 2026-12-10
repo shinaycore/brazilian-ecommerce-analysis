@@ -18,7 +18,7 @@ and what should the business fix first?
 
 ## Phase 0: Setup (Windows)
 
-- [ ] Install **Python 3.11+**, then create a virtual environment and install the requirements:
+- [x] Install **Python 3.11+**, then create a virtual environment and install the requirements:
   ```
   python -m venv .venv
   .venv\Scripts\activate
@@ -156,3 +156,5 @@ Add a line here after each work session: date, what was done, what's next.
 - 2026-12-10: Dataset and stack chosen, repo scaffolded, plan written. **Next:** Phase 0 setup on the Windows PC.
 - 2026-12-10: Downloaded both Kaggle datasets (11 CSVs) into `data/raw/` (git-ignored). Added `reports/STEPS.md` as a
   step-by-step checklist. **Next:** install Python 3.11+ and create `.venv`, install MySQL 8, then create `.env`.
+- 2026-12-10: Created `.venv` with Python 3.12.10 and installed `requirements.txt` (all imports checked). MySQL 8 and
+  Power BI will be installed on a different laptop later. **Next:** decide how to continue before MySQL is available.

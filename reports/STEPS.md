@@ -20,7 +20,7 @@ and what should the business fix first?
 
 ## Phase 0: Setup (Windows)
 
-- [ ] **0.1 Install Python 3.11+** and set up the environment:
+- [x] **0.1 Install Python 3.11+** and set up the environment:
   ```
   python -m venv .venv
   .venv\Scripts\activate
