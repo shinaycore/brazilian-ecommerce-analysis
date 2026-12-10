@@ -1,0 +1,17 @@
+pandas
+numpy
+sqlalchemy
+pymysql
+python-dotenv
+pyarrow
+scipy
+statsmodels
+scikit-learn
+shap
+matplotlib
+seaborn
+plotly
+dash
+dash-bootstrap-components
+gunicorn
+jupyter

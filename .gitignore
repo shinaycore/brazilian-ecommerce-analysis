@@ -1,2 +1,23 @@
-data/
+# Data (raw Olist CSVs are downloaded from Kaggle, not committed)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
 .vscode/
+.idea/
+
+# Office lock files
+~$*
