@@ -48,7 +48,7 @@ and what should the business fix first?
 - [x] **1.3 Write the loader** `src/load_to_mysql.py`: pandas + SQLAlchemy (`pymysql`); parse timestamps, convert
   empty strings to NULL, strip the BOM from the category translation header; truncate and reload, so it can be re-run safely.
   *Done when:* the printed row counts match the CSV row counts for every table.
-- [ ] **1.4 Run the data-quality checks** in `sql/02_data_quality.sql`: row counts, orphan keys, duplicates, a NULL profile
+- [x] **1.4 Run the data-quality checks** in `sql/02_data_quality.sql`: row counts, orphan keys, duplicates, a NULL profile
   per column, and impossible timestamps (delivered before purchase). Record what you find.
 - [ ] **1.5 Fix the reference data:** build `geo_zip` (average lat/lng per zip prefix) and fill in the 2 untranslated categories by hand.
 - [ ] **1.6 Create the clean views:** `v_orders_clean` (delivered orders + derived fields), `v_reviews_latest`

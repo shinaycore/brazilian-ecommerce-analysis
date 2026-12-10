@@ -168,3 +168,6 @@ Add a line here after each work session: date, what was done, what's next.
   `read_sql()` (parameterised queries). Test with `python -m src.db`. **Next:** 1.3 `src/load_to_mysql.py`.
 - 2026-12-10: Phase 1.3 done: `src/load_to_mysql.py` loads all 11 tables (~1.46M rows, ~50s); row counts match every
   CSV and a second run gives the same counts. **Next:** 1.4 `sql/02_data_quality.sql`.
+- 2026-12-10: Phase 1.4 done: `sql/02_data_quality.sql` (read-only checks A–G, with findings at the bottom). Headlines:
+  carrier dates are unreliable (1,359 handed to the carrier before approval); reviews written before delivery average
+  1.99 stars vs 4.28 after; 2017-01 to 2018-08 holds 99.65% of orders. **Next:** 1.5 `geo_zip`, then 1.6 clean views.
