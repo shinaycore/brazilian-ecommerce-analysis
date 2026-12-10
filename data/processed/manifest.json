@@ -1,0 +1,71 @@
+{
+  "exported_at": "2026-12-10T10:53:49+00:00",
+  "source": "MySQL database 'olist' (views from sql/03_analysis_views.sql)",
+  "files": {
+    "orders.parquet": {
+      "rows": 96203,
+      "columns": 24,
+      "kb": 2976.0
+    },
+    "monthly_kpis.parquet": {
+      "rows": 20,
+      "columns": 13,
+      "kb": 9.5
+    },
+    "cohort_retention.parquet": {
+      "rows": 207,
+      "columns": 5,
+      "kb": 4.8
+    },
+    "rfm.parquet": {
+      "rows": 93096,
+      "columns": 11,
+      "kb": 887.6
+    },
+    "delivery_sla.parquet": {
+      "rows": 121,
+      "columns": 9,
+      "kb": 9.7
+    },
+    "category_perf.parquet": {
+      "rows": 74,
+      "columns": 11,
+      "kb": 11.1
+    },
+    "seller_perf.parquet": {
+      "rows": 2945,
+      "columns": 16,
+      "kb": 81.0
+    },
+    "funnel.parquet": {
+      "rows": 10,
+      "columns": 10,
+      "kb": 7.3
+    },
+    "geo_cities.parquet": {
+      "rows": 4270,
+      "columns": 8,
+      "kb": 144.6
+    },
+    "geo_states.parquet": {
+      "rows": 27,
+      "columns": 7,
+      "kb": 5.8
+    },
+    "model_predictions.parquet": {
+      "rows": 31976,
+      "columns": 6,
+      "kb": 1179.5
+    },
+    "model_metrics.parquet": {
+      "rows": 4,
+      "columns": 5,
+      "kb": 3.7
+    },
+    "model_shap.parquet": {
+      "rows": 18,
+      "columns": 3,
+      "kb": 2.8
+    }
+  }
+}

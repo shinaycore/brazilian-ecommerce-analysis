@@ -205,3 +205,7 @@ Add a line here after each work session: date, what was done, what's next.
   calibration; at-dispatch comparison; SHAP; targeting vs the "contact every late order" rule; value under stated
   assumptions; model saved to `models/`). Answers question 7: PR-AUC 0.31 vs 0.10 baseline; top 10% of orders hold 37%
   of bad reviews. **Phase 2 complete. Next:** Phase 3, `src/export_views.py`.
+- 2026-12-10: Phase 3 done: `src/export_views.py` (`python -m src.export_views`, ~2 min) writes 13 Parquet files plus
+  `manifest.json` to `data/processed/` (5.2 MB): a slim filterable `orders` table, the 7 analysis views, city/state
+  coordinates and the model outputs. Checked: revenue, order counts and rates match the database; all keys join.
+  Notebook 06 now also saves the model metrics and SHAP importance. **Next:** Phase 4, the Dash dashboard.

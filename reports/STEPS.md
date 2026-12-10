@@ -92,8 +92,8 @@ Each notebook ends with a **Key findings** cell: 3–5 bullet points, each with 
 
 ## Phase 3: Export for the dashboard
 
-- [ ] **3.1 Write `src/export_views.py`:** query each analysis view and save it as Parquet in `data/processed/`.
-- [ ] **3.2 Commit the Parquet files** (they are small aggregates), so the deployed dashboard needs no database.
+- [x] **3.1 Write `src/export_views.py`:** query each analysis view and save it as Parquet in `data/processed/`.
+- [x] **3.2 Commit the Parquet files** (they are small aggregates), so the deployed dashboard needs no database.
 
 ## Phase 4: Plotly Dash web dashboard (`dashboard/`)
 

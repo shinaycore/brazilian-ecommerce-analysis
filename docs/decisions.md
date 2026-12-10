@@ -73,3 +73,14 @@ Based on profiling the raw CSVs:
 - Train on purchases from January 2017 to March 2018, test on April to August 2018; gradient boosting settings are tuned
   on January to March 2018 inside the training period. The three models tie (PR-AUC 0.31–0.32); gradient boosting is
   kept, and logistic regression would be an equally valid production choice.
+
+## Dashboard data (`src/export_views.py`)
+- Besides one Parquet file per analysis view, the export writes a **slim order-level table** (`orders.parquet`, 96k
+  rows): pre-aggregated views can't be re-filtered by state or category, and the dashboard's global filters need that.
+  pandas aggregates 96k rows in milliseconds.
+- Customer and seller IDs are replaced by **integer keys** (sorted, so stable between runs): smaller files, and the keys
+  still join orders to RFM and to sellers.
+- Map coordinates: customer zip coordinates (`geo_zip`) averaged per city and per state, so a state's point sits where
+  its customers are. 50 small cities (56 orders) have no coordinates.
+- Model outputs (predictions, metrics, SHAP importance) are written to `models/` by notebook 06 and copied without order
+  IDs; the model itself stays out of git. All Parquet files are committed (5.2 MB in total, zstd-compressed).
