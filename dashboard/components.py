@@ -77,12 +77,29 @@ def kpi_card(label: str, value: float, text: str, fmt: str, icon_name: str,
     )
 
 
+def csv_button(graph_id: str, filename: str) -> dmc.Tooltip:
+    """Download the data a chart is drawn from, as CSV. Runs in the browser (assets/export.js reads the chart's
+    traces), so no server callback is needed per chart."""
+    return dmc.Tooltip(
+        dmc.ActionIcon(icon("download", 16), variant="subtle", color="gray", size="lg", className="csv-export",
+                       **{"data-graph": graph_id, "data-filename": filename,
+                          "aria-label": f"Download the data behind this chart as CSV"}),
+        label="Download data (CSV)", withArrow=True)
+
+
+def slug(text: str) -> str:
+    return "olist_" + "".join(c if c.isalnum() else "_" for c in text.lower()).strip("_").replace("__", "_")[:40]
+
+
 def chart_card(title: str, graph_id: str, insight_id: str | None = None, height: int = 340,
                controls=None, note: str | None = None, csv_id: str | None = None) -> dmc.Card:
-    """A titled card with an insight line (filled by a callback), the chart, optional controls and a CSV button."""
+    """A titled card with an insight line (filled by a callback), the chart, optional controls and a CSV button.
+    csv_id: a server-side download with more columns than the chart shows; otherwise the chart's own data."""
     header_right = []
     if controls is not None:
         header_right.append(controls)
+    if not csv_id:
+        header_right.append(csv_button(graph_id, slug(title)))
     if csv_id:
         header_right.append(dmc.Tooltip(
             dmc.ActionIcon(icon("download", 16), id=csv_id, variant="subtle", color="gray", size="lg",

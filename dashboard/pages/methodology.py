@@ -79,12 +79,12 @@ layout = html.Div([
     dmc.Grid([
         dmc.GridCol(dmc.Card([
             dmc.Text("Statistical methods", fw=650, mb="sm"),
-            dmc.Table([
+            dmc.TableScrollContainer(dmc.Table([  # scrolls sideways on a phone instead of squeezing the columns
                 dmc.TableThead(dmc.TableTr([dmc.TableTh("Question"), dmc.TableTh("Method"), dmc.TableTh("Notes")])),
                 dmc.TableTbody([dmc.TableTr([dmc.TableTd(q, fw=500), dmc.TableTd(m), dmc.TableTd(n, c="dimmed",
                                                                                                     fz="sm")])
                                 for q, m, n in TESTS]),
-            ], verticalSpacing="sm", highlightOnHover=True),
+            ], verticalSpacing="sm", highlightOnHover=True), minWidth=560),
         ], className="fade-in", h="100%"), span={"base": 12, "lg": 7}),
         dmc.GridCol(dmc.Card([
             dmc.Text("Caveats", fw=650, mb="sm"),

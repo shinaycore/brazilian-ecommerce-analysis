@@ -16,7 +16,8 @@ from dash import Input, Output, callback, html
 from sklearn.metrics import average_precision_score, precision_recall_curve
 
 from dashboard import data
-from dashboard.components import chart_card, fixed_badge, icon, kpi_card, loading, no_data, page_header
+from dashboard.components import (GRAPH_CONFIG, chart_card, csv_button, fixed_badge, icon, kpi_card, loading,
+                                  no_data, page_header)
 from dashboard.theme import BAD, NEUTRAL, SERIES, SURFACE, alpha, mode_of, style
 
 dash.register_page(__name__, path="/model", name="Model & what-if", order=6, icon="brain",
@@ -51,7 +52,8 @@ layout = html.Div([
         ), span={"base": 12, "lg": 5}),
         dmc.GridCol(dmc.Card([
             dmc.Group([dmc.Text("What-if: contact the riskiest orders before the review", fw=650),
-                       fixed_badge("Test-set predictions")], justify="space-between"),
+                       dmc.Group([fixed_badge("Test-set predictions"), csv_button("mo-gains", "olist_gains_curve")],
+                                 gap="xs")], justify="space-between"),
             dmc.Text("Rank orders by predicted risk when the review request goes out, and contact the top ones. "
                      "Defaults are notebook 06's assumptions; move them to test the case.", size="sm", c="dimmed",
                      mt=4, mb="md"),
@@ -64,7 +66,7 @@ layout = html.Div([
                 ], span={"base": 12, "md": 5}),
                 dmc.GridCol(loading([
                     dmc.Text(id="mo-gains-insight", size="sm", c="dimmed"),
-                    dash.dcc.Graph(id="mo-gains", config={"displaylogo": False}, style={"height": 380},
+                    dash.dcc.Graph(id="mo-gains", config=GRAPH_CONFIG, style={"height": 380},
                                    figure={"data": [], "layout": {"paper_bgcolor": "rgba(0,0,0,0)",
                                                                   "plot_bgcolor": "rgba(0,0,0,0)"}}),
                 ]), span={"base": 12, "md": 7}),
@@ -145,18 +147,19 @@ def pr_chart(scheme):
     lines.append(("at_dispatch", SERIES[mode][3], "dash", 1.8))
     for column, color, dash_, width in lines:
         r, prec = pr_curve(column)
-        name = "at dispatch (no lateness)" if column == "at_dispatch" else column
+        name = {"at_dispatch": "at dispatch", "logistic regression": "logistic regr."}.get(column, column)
         auc = pr_auc(column)
-        fig.add_trace(go.Scatter(x=100 * r, y=100 * prec, mode="lines", name=f"{name} ({auc:.3f})",
+        fig.add_trace(go.Scatter(x=100 * r, y=100 * prec, mode="lines", name=name,
                                  line=dict(color=color, width=width, dash=dash_),
-                                 hovertemplate=name + "<br>recall %{x:.0f}% · precision %{y:.0f}%<extra></extra>"))
+                                 hovertemplate=f"{name} (PR-AUC {auc:.3f})<br>recall %{{x:.0f}}% · precision %{{y:.0f}}%"
+                                               "<extra></extra>"))
     fig.add_hline(y=100 * base, line=dict(color=NEUTRAL[mode], dash="dot", width=1.5),
                   annotation_text=f"random: {100 * base:.0f}%", annotation_position="top right",
                   annotation_font=dict(size=11, color=SURFACE[mode]["muted"]))
     fig.update_layout(xaxis=dict(title="recall: share of bad reviews caught", ticksuffix="%", range=[0, 100]),
                       yaxis=dict(title="precision", ticksuffix="%", range=[0, 100]),
-                      legend=dict(orientation="v", x=0.98, xanchor="right", y=0.98, yanchor="top",
-                                  bgcolor=alpha(SURFACE[mode]["card"], 0.85)))
+                      legend=dict(orientation="h", x=0, y=1.02, yanchor="bottom", font=dict(size=11)),
+                      margin=dict(t=56))  # a horizontal legend wraps by itself on a narrow screen
     aucs = [pr_auc(m) for m in MODELS]
     insight = ["All three models score about the same (PR-AUC ", html.Strong(f"{min(aucs):.3f}–{max(aucs):.3f}"),
                f", vs {base:.3f} at random): the signal is a few strong factors. Without lateness it falls to ",

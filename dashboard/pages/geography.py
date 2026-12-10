@@ -12,7 +12,8 @@ import plotly.graph_objects as go
 from dash import Input, Output, State, callback, html
 
 from dashboard import data
-from dashboard.components import GRAPH_CONFIG, EMPTY_FIGURE, chart_card, icon, loading, no_data, page_header
+from dashboard.components import (GRAPH_CONFIG, EMPTY_FIGURE, chart_card, csv_button, icon, loading, no_data,
+                                  page_header)
 from dashboard.theme import SEQUENTIAL, SERIES, SURFACE, alpha, mode_of, style
 
 dash.register_page(__name__, path="/geography", name="Geography", order=4, icon="map-2",
@@ -40,6 +41,7 @@ layout = html.Div([
                     dmc.SegmentedControl(id="geo-mode", value="total", size="xs",
                                          data=[{"value": "total", "label": "Whole period"},
                                                {"value": "monthly", "label": "Month by month"}]),
+                    csv_button("geo-map", "olist_states_map"),
                 ], gap="xs"),
             ], justify="space-between"),
             loading([
@@ -139,7 +141,7 @@ def data_layer(values: pd.Series, g: pd.DataFrame, metric: str, mode: str, zrang
     ramp = SEQUENTIAL[mode]
     return go.Choropleth(
         geojson=data.brazil_states() if with_borders else None, locations=values.index,
-        z=to_z(values, metric).values, zmin=zrange[0], zmax=zrange[1],
+        z=to_z(values, metric).values, zmin=zrange[0], zmax=zrange[1], customdata=values.values,
         colorscale=[[i / 3, c] for i, c in enumerate(ramp)], text=hover, hovertemplate="%{text}<extra></extra>",
         marker_line=dict(color=[SURFACE[mode]["accent"] if s in selected else SURFACE[mode]["card"] for s in values.index],
                          width=[3 if s in selected else 0.8 for s in values.index]),

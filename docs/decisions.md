@@ -127,3 +127,14 @@ Based on profiling the raw CSVs:
   sliders (defaults from notebook 06), and (2) making X% of late deliveries on time, labelled as an association.
 - **Treemap clicks select, not zoom** (`assets/treemap.js`): Plotly zooms into a clicked tile unless a handler
   cancels it, which also cancels the click event, so the script passes the click to Dash itself.
+- **CSV export runs in the browser** (`assets/export.js`). Every chart has a download button that turns the traces
+  the user is looking at into CSV (columns named after the axis titles), instead of one server callback per chart.
+  It reads Plotly's decoded `_fullData` (Plotly for Python 6 sends number arrays base64-encoded) and skips helper
+  layers (anything drawn without hover). Maps export the real values, not the log10 values used for colour. Two
+  exports stay on the server because they carry more than the chart shows: the monthly KPIs and the full cohort table.
+- **Reduced motion covers the charts too.** The CSS fades and the count-up already stop for users who ask for less
+  motion; `export.js` also wraps `Plotly.react`/`newPlot` to set chart transitions to 0 ms for them. Play buttons
+  (map, race) still animate, because the user asks for that motion explicitly.
+- **Phone layout** checked with Chrome's device emulation at 390 px (a real 390 px window isn't possible: Chrome's
+  minimum window width is ~500 px). No page scrolls sideways; wide tables scroll inside their card; tall maps and the
+  race get shorter heights below 600 px.

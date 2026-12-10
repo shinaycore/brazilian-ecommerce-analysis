@@ -166,3 +166,10 @@ a.finding-card:focus-visible { outline: 2px solid var(--gb-accent); outline-offs
 .num-text { font-family: "JetBrains Mono", ui-monospace, monospace; }
 .test-card { background: var(--gb-card-2); }
 .kpi-value.small { font-size: 1.15rem; }
+
+/* ---- Phone layout: charts sized for a desktop card are too tall on a narrow screen ---- */
+@media (max-width: 600px) {
+  #geo-map, #geo-flows { height: 380px !important; }
+  #se-race, #cu-cohorts { height: 420px !important; }
+  .mantine-AppShell-main { padding-left: 10px; padding-right: 10px; }
+}

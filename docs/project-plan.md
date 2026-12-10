@@ -234,3 +234,6 @@ Add a line here after each work session: date, what was done, what's next.
   excess-bad-review scatter, lead funnel, category bar-chart race), Model & What-if (PR curves, SHAP, two what-ifs).
   Every page checked against notebooks 03–06 and in both themes. Fixed a silent int8 overflow in the data loader.
   **Next:** 4.4 polish, 4.5 tests and CI.
+- 2026-12-10: Phase 4.4 polish: CSV download on every chart (in the browser, from the chart's own data) and PNG on
+  every chart, Plotly transitions disabled for reduced-motion users, phone layout checked at 390 px on every page
+  (map and race heights, scrolling tables, a legend that wraps). **Next:** 4.5 tests and CI.

@@ -110,7 +110,7 @@ Each notebook ends with a **Key findings** cell: 3–5 bullet points, each with 
   - [x] Sellers & Funnel: seller Pareto, revenue-vs-review scatter, lead funnel, bar-chart race of categories
   - [x] Model & What-if: PR curve, SHAP importance, risk distribution, what-if sliders (targeting; fewer late deliveries) → projected impact
   - [x] Methodology: architecture, data caveats, tests used, "data as of" date
-- [ ] **4.4 Polish:** an insight line on every chart, CSV/PNG export, transitions and skeleton loaders, reduced-motion
+- [x] **4.4 Polish:** an insight line on every chart, CSV/PNG export, transitions and skeleton loaders, reduced-motion
   support, phone layout.
 - [ ] **4.5 Tests and CI:** pytest (every page loads, main callbacks run), GitHub Actions on every push, Lighthouse score.
 - [ ] **4.6 Deploy to Render** (`gunicorn dashboard.app:server`) and put the live link in the README.

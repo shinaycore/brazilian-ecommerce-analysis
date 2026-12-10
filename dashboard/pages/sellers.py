@@ -13,7 +13,8 @@ from dash import Input, Output, callback, html
 from scipy import stats
 
 from dashboard import data
-from dashboard.components import chart_card, fixed_badge, icon, kpi_card, loading, no_data, page_header
+from dashboard.components import (GRAPH_CONFIG, chart_card, csv_button, fixed_badge, icon, kpi_card, loading,
+                                  no_data, page_header)
 from dashboard.theme import BAD, NEUTRAL, SEQUENTIAL, SERIES, SURFACE, alpha, mode_of, style
 
 dash.register_page(__name__, path="/sellers", name="Sellers & funnel", order=5, icon="building-store",
@@ -50,16 +51,17 @@ layout = html.Div([
                                       data=[{"value": "all", "label": "All channels"}] +
                                            [{"value": k, "label": v} for k, v in CHANNELS.items()],
                                       **{"aria-label": "Lead channel"}),
-                           fixed_badge("Marketing funnel data")], gap="xs"),
+                           fixed_badge("Marketing funnel data"), csv_button("se-channels", "olist_lead_channels")],
+                          gap="xs"),
             ], justify="space-between"),
             loading([
                 dmc.Text(id="se-funnel-insight", size="sm", c="dimmed", mt=2),
                 dmc.Grid([
-                    dmc.GridCol(dash.dcc.Graph(id="se-funnel", config={"displaylogo": False}, style={"height": 300},
+                    dmc.GridCol(dash.dcc.Graph(id="se-funnel", config=GRAPH_CONFIG, style={"height": 300},
                                                figure={"data": [], "layout": {"paper_bgcolor": "rgba(0,0,0,0)",
                                                                               "plot_bgcolor": "rgba(0,0,0,0)"}}),
                                 span={"base": 12, "md": 5}),
-                    dmc.GridCol(dash.dcc.Graph(id="se-channels", config={"displaylogo": False}, style={"height": 300},
+                    dmc.GridCol(dash.dcc.Graph(id="se-channels", config=GRAPH_CONFIG, style={"height": 300},
                                                figure={"data": [], "layout": {"paper_bgcolor": "rgba(0,0,0,0)",
                                                                               "plot_bgcolor": "rgba(0,0,0,0)"}}),
                                 span={"base": 12, "md": 7}),
