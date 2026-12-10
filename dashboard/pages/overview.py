@@ -124,7 +124,9 @@ def trend(f, metric, scheme):
     insight = [f"Peak: ", html.Strong(f"{peak:%b %Y} ({unit}{y.max():,.0f})"), ". "]
     if len(y) >= 6:
         insight += ["Last 3 months vs first 3: ", html.Strong(f"{100 * (last3 / first3 - 1):+.0f}%"), "."]
-    return style(fig, scheme), insight
+    # uirevision: keep the user's slider window when only the theme or metric changes; reset it when filters change
+    fig.update_layout(uirevision=str(f))
+    return style(fig, scheme, animate=False), insight
 
 
 @callback(Output("ov-trend-csv-file", "data"), Input("ov-trend-csv", "n_clicks"), State("filters", "data"),

@@ -93,9 +93,13 @@ def mode_of(scheme: str | None) -> str:
     return "light" if scheme == "light" else "dark"
 
 
-def style(fig: go.Figure, scheme: str | None, height: int | None = None) -> go.Figure:
-    """Apply the Gruvbox template for the current colour scheme, plus a short transition for bar/scatter updates."""
-    fig.update_layout(template=f"gruvbox_{mode_of(scheme)}", transition=dict(duration=300, easing="cubic-in-out"))
+def style(fig: go.Figure, scheme: str | None, height: int | None = None, animate: bool = True) -> go.Figure:
+    """Apply the Gruvbox template for the current colour scheme. animate=True adds a short transition so bars and
+    points glide to new values; turn it off for charts with a range slider (Plotly animates the slider window too,
+    which looks like the slider moving on its own)."""
+    fig.update_layout(template=f"gruvbox_{mode_of(scheme)}")
+    if animate:
+        fig.update_layout(transition=dict(duration=300, easing="cubic-in-out"))
     if height:
         fig.update_layout(height=height)
     return fig

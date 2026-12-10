@@ -128,8 +128,9 @@ def update_nav(pathname, search, ids):
 
 @callback(Output("f-months", "value"), Output("f-states", "value"), Output("f-cats", "value"),
           Output("filters", "data"), Output("url", "search"),
-          Input("url", "search"), Input("f-months", "value"), Input("f-states", "value"), Input("f-cats", "value"))
-def sync_filters(search, months, states, cats):
+          Input("url", "search"), Input("f-months", "value"), Input("f-states", "value"), Input("f-cats", "value"),
+          State("filters", "data"))
+def sync_filters(search, months, states, cats, current_filters):
     """Keep the filter controls, the shared filter store and the URL in step.
 
     One callback handles both directions (Dash doesn't allow two callbacks that feed each other):
@@ -141,12 +142,14 @@ def sync_filters(search, months, states, cats):
         new = ([f"{f['start']}-01", f"{f['end']}-01"], f["states"], f["categories"])
         current = ([m[:7] + "-01" if m else m for m in (months or [])], states or [], cats or [])
         controls = tuple(no_update if a == b else a for a, b in zip(new, current))
-        return (*controls, f, no_update)
+        return (*controls, f if f != current_filters else no_update, no_update)
     if not months or len(months) < 2 or not months[0] or not months[1]:
         return no_update, no_update, no_update, no_update, no_update  # only the start of the range picked so far
     f = {"start": months[0][:7], "end": months[1][:7], "states": states or [], "categories": cats or []}
     query = data.query_from_filters(f)
-    return no_update, no_update, no_update, f, (query if query != (search or "") else no_update)
+    # Only write what actually changed, so charts don't redraw for nothing
+    return (no_update, no_update, no_update, f if f != current_filters else no_update,
+            query if query != (search or "") else no_update)
 
 
 @callback(Output("f-months", "value", allow_duplicate=True), Output("f-states", "value", allow_duplicate=True),
