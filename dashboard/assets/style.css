@@ -34,8 +34,14 @@
   --mantine-color-default-border: var(--gb-border);
   --app-shell-border-color: var(--gb-border);
 }
-/* While the page loads (before Mantine sets the scheme), use Gruvbox's background, not Mantine's grey */
-html[data-mantine-color-scheme="loading"].dark { background-color: #1d2021 !important; }
+/* Gruvbox background from the very first frame: before the app has loaded (pre_render_color_scheme marks <html>
+   with .light/.dark), and behind everything afterwards. Without this the browser's white shows for a moment. */
+html.dark, html[data-mantine-color-scheme="dark"] { background-color: #1d2021 !important; }
+html.light, html[data-mantine-color-scheme="light"] { background-color: #f2e5bc !important; }
+._dash-loading {  /* Dash's own "Loading..." placeholder, shown before the app's JavaScript has started */
+  height: 100vh; display: flex; align-items: center; justify-content: center;
+  font: 500 14px Inter, system-ui, sans-serif; color: #928374;
+}
 
 .mantine-Card-root,
 .mantine-AppShell-header,
@@ -69,6 +75,21 @@ body {
 .insight strong { color: var(--gb-text); font-weight: 600; }
 
 /* ---- Motion: short and purposeful (150-250 ms, ease-out) ---- */
+
+/* A new page fades in (Dash pages mounts each page inside #_pages_content) */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+#_pages_content > * { animation: page-in 240ms ease-out both; }
+
+/* Content being updated: dcc.Loading fades and blurs it (inline style); this transition brings it back smoothly */
+.loading-wrap { transition: opacity 220ms ease-out, filter 220ms ease-out; }
+
+/* Theme switch: colours cross-fade instead of snapping */
+body, .mantine-AppShell-header, .mantine-AppShell-navbar, .mantine-Input-input, .mantine-Paper-root {
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: none; }
@@ -81,7 +102,10 @@ body {
 .mantine-SimpleGrid-root > .fade-in:nth-child(5) { animation-delay: 160ms; }
 .mantine-SimpleGrid-root > .fade-in:nth-child(6) { animation-delay: 200ms; }
 
-.card-hover { transition: transform 150ms ease-out, box-shadow 150ms ease-out, border-color 150ms ease-out; }
+.card-hover {
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out, border-color 150ms ease-out,
+              background-color 200ms ease;
+}
 .card-hover:hover { transform: translateY(-2px); border-color: var(--gb-accent); }
 
 a.finding-card { text-decoration: none; color: inherit; display: block; height: 100%; }

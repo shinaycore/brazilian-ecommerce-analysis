@@ -8,7 +8,7 @@ import plotly.graph_objects as go
 from dash import Input, Output, State, callback, dcc, html
 
 from dashboard import data
-from dashboard.components import chart_card, icon, kpi_card, page_header
+from dashboard.components import chart_card, icon, kpi_card, loading, page_header
 from dashboard.theme import BAD, SEQUENTIAL, SERIES, SURFACE, mode_of, style
 
 dash.register_page(__name__, path="/overview", name="Overview", order=1, icon="chart-line",
@@ -19,7 +19,7 @@ METRICS = {"revenue": "Revenue (R$)", "orders": "Orders", "aov": "Average order 
 layout = html.Div([
     page_header("Overview", "Sales, orders and customers for the selected filters", "chart-line",
                 right=dmc.Text(id="ov-filter-text", size="sm", c="dimmed")),
-    html.Div(id="ov-kpis"),
+    loading(html.Div(id="ov-kpis"), min_height=150),
     dmc.Grid([
         dmc.GridCol(chart_card(
             "Monthly trend", "ov-trend", "ov-trend-insight", height=360, csv_id="ov-trend-csv",

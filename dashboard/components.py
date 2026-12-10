@@ -10,6 +10,25 @@ GRAPH_CONFIG = {
 }
 
 
+# A chart's figure before its callback has run. Plotly's default is a white plot, which flashes on dark pages;
+# this one is transparent and empty.
+EMPTY_FIGURE = {"data": [], "layout": {"paper_bgcolor": "rgba(0,0,0,0)", "plot_bgcolor": "rgba(0,0,0,0)",
+                                       "xaxis": {"visible": False}, "yaxis": {"visible": False}}}
+
+
+def loading(children, min_height: int | None = None) -> dcc.Loading:
+    """While a callback updates the children, keep them visible but faded and blurred, with a small spinner on top.
+    The CSS class 'loading-wrap' animates the fade back when loading ends. delay_show avoids a flicker on fast updates."""
+    return dcc.Loading(
+        children,
+        overlay_style={"visibility": "visible", "opacity": 0.4, "filter": "blur(2px)"},
+        custom_spinner=dmc.Loader(type="dots", size="md", color="gruvorange"),
+        delay_show=120,
+        parent_className="loading-wrap",
+        parent_style={"minHeight": min_height} if min_height else None,
+    )
+
+
 def icon(name: str, size: int = 18, **kwargs) -> DashIconify:
     """A Tabler icon, e.g. icon('chart-line')."""
     return DashIconify(icon=f"tabler:{name}", width=size, height=size, **kwargs)
@@ -74,11 +93,10 @@ def chart_card(title: str, graph_id: str, insight_id: str | None = None, height:
         [
             dmc.Group([dmc.Text(title, fw=650, size="md"), dmc.Group(header_right, gap="xs")],
                       justify="space-between", align="center", wrap="nowrap"),
-            dmc.Text(id=insight_id, size="sm", c="dimmed", mt=2, className="insight") if insight_id else None,
-            dcc.Loading(
-                dcc.Graph(id=graph_id, config=GRAPH_CONFIG, style={"height": height}),
-                custom_spinner=dmc.Skeleton(height=height, radius="md"), delay_show=150, overlay_style={},
-            ),
+            loading([
+                dmc.Text(id=insight_id, size="sm", c="dimmed", mt=2, className="insight") if insight_id else None,
+                dcc.Graph(id=graph_id, figure=EMPTY_FIGURE, config=GRAPH_CONFIG, style={"height": height}),
+            ]),
             dmc.Text(note, size="xs", c="dimmed", mt="xs") if note else None,
         ],
         className="card-hover fade-in",
