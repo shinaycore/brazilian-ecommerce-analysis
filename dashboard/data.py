@@ -17,7 +17,12 @@ WINDOW_START, WINDOW_END = pd.Timestamp("2017-01-01"), pd.Timestamp("2018-08-01"
 
 @lru_cache(maxsize=None)
 def load(name: str) -> pd.DataFrame:
-    return pd.read_parquet(DATA_DIR / f"{name}.parquet")
+    """Read one export. The files store counts in small integer types (int8/int16) to stay small on disk, but NumPy
+    arithmetic keeps those types and overflows silently (100 * an int8 of 84 wraps around), so they are widened to
+    int64 here, once, before any page computes with them."""
+    df = pd.read_parquet(DATA_DIR / f"{name}.parquet")
+    small_ints = [c for c in df.columns if pd.api.types.is_integer_dtype(df[c]) and df[c].dtype.itemsize < 8]
+    return df.astype({c: "int64" for c in small_ints})
 
 
 @lru_cache(maxsize=1)
