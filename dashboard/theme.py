@@ -88,6 +88,12 @@ for _mode, _t in TEMPLATES.items():
     pio.templates[f"gruvbox_{_mode}"] = _t
 
 
+def alpha(hex_color: str, a: float) -> str:
+    """A hex colour with transparency, e.g. for area fills: alpha('#009298', 0.12)."""
+    r, g, b = (int(hex_color[i:i + 2], 16) for i in (1, 3, 5))
+    return f"rgba({r},{g},{b},{a})"
+
+
 def mode_of(scheme: str | None) -> str:
     """The theme toggle reports 'light' or 'dark' (None before it has mounted)."""
     return "light" if scheme == "light" else "dark"

@@ -9,7 +9,7 @@ from dash import Input, Output, State, callback, dcc, html
 
 from dashboard import data
 from dashboard.components import chart_card, icon, kpi_card, loading, page_header
-from dashboard.theme import BAD, SEQUENTIAL, SERIES, SURFACE, mode_of, style
+from dashboard.theme import BAD, SEQUENTIAL, SERIES, SURFACE, alpha, mode_of, style
 
 dash.register_page(__name__, path="/overview", name="Overview", order=1, icon="chart-line",
                    title="Overview · Olist analytics")
@@ -103,7 +103,7 @@ def trend(f, metric, scheme):
     fig.add_trace(go.Scatter(
         x=m.index, y=y, mode="lines+markers", line=dict(color=SERIES[mode][0], width=2.5),
         marker=dict(size=7, color=SERIES[mode][0], line=dict(width=2, color=SURFACE[mode]["card"])),
-        fill="tozeroy", fillcolor=_alpha(SERIES[mode][0], 0.12), name=METRICS[metric],
+        fill="tozeroy", fillcolor=alpha(SERIES[mode][0], 0.12), name=METRICS[metric],
         hovertemplate="%{x|%b %Y}<br>" + METRICS[metric] + ": %{y:,.0f}<extra></extra>",
     ))
     # Events found in the notebooks, shown only if they fall inside the selected period
@@ -188,7 +188,3 @@ def heatmap(f, scheme):
                html.Strong(days[int(by_day.idxmin())]), f" ({100 * by_day.min() / by_day.sum():.0f}% of orders)."]
     return style(fig, scheme), insight
 
-
-def _alpha(hex_color: str, a: float) -> str:
-    r, g, b = (int(hex_color[i:i + 2], 16) for i in (1, 3, 5))
-    return f"rgba({r},{g},{b},{a})"

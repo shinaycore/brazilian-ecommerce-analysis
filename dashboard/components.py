@@ -103,6 +103,15 @@ def chart_card(title: str, graph_id: str, insight_id: str | None = None, height:
     )
 
 
+def no_data(fig, scheme, message: str = "No orders match these filters."):
+    """An empty chart with a centred message, for filters that leave nothing to show."""
+    from dashboard.theme import style  # local import: theme registers Plotly templates on import
+    fig.add_annotation(text=message, showarrow=False, xref="paper", yref="paper", x=0.5, y=0.5,
+                       font=dict(size=13))
+    fig.update_layout(xaxis=dict(visible=False), yaxis=dict(visible=False))
+    return style(fig, scheme)
+
+
 def fixed_badge(text: str = "Not affected by filters") -> dmc.Badge:
     """Marks a chart built from a pre-aggregated view that the global filters can't change."""
     return dmc.Badge(text, variant="outline", color="gray", size="sm", leftSection=icon("lock", 12))

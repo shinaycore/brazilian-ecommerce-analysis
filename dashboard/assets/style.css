@@ -141,3 +141,22 @@ a.finding-card:focus-visible { outline: 2px solid var(--gb-accent); outline-offs
 .acc-red { --accent: var(--gb-red); }       .acc-orange { --accent: var(--gb-orange); }
 .acc-blue { --accent: var(--gb-blue); }     .acc-purple { --accent: var(--gb-purple); }
 .acc-yellow { --accent: var(--gb-yellow); } .acc-aqua { --accent: var(--gb-aqua); }
+
+/* ---- AG Grid: its default theme reads these variables, so the table follows the Gruvbox scheme ---- */
+.gruv-grid {
+  --ag-background-color: var(--gb-card);
+  --ag-header-background-color: var(--gb-card-2);
+  --ag-odd-row-background-color: var(--gb-card);
+  --ag-row-hover-color: color-mix(in srgb, var(--gb-orange) 10%, transparent);
+  --ag-selected-row-background-color: color-mix(in srgb, var(--gb-orange) 18%, transparent);
+  --ag-foreground-color: var(--gb-text);
+  --ag-header-text-color: var(--gb-muted);
+  --ag-secondary-foreground-color: var(--gb-muted);
+  --ag-border-color: var(--gb-border);
+  --ag-row-border-color: var(--gb-border);
+  --ag-wrapper-border-radius: 10px;
+  --ag-font-family: Inter, system-ui, sans-serif;
+  --ag-font-size: 13px;
+  --ag-header-font-weight: 600;
+}
+.gruv-grid .num { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }

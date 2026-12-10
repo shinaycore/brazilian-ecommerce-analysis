@@ -104,7 +104,7 @@ Each notebook ends with a **Key findings** cell: 3–5 bullet points, each with 
 - [ ] **4.3 Build the pages:**
   - [x] Executive Summary (landing page): 6 findings with numbers and recommendations, linked to their pages
   - [x] Overview: KPI cards with MoM change (count-up animation), revenue trend with a range slider and event markers, top categories
-  - [ ] Customers: cohort heatmap, RFM treemap (click a segment to filter the table), repeat-purchase funnel
+  - [x] Customers: cohort heatmap, RFM treemap (click a segment to filter the table), repeat-purchase funnel
   - [ ] Delivery & Satisfaction: days late vs review score, review distribution, stats test cards, a lateness-threshold slider
   - [ ] Geography: animated monthly Brazil map (play/pause), seller → customer flows, click a state to cross-filter
   - [ ] Sellers & Funnel: seller Pareto, revenue-vs-review scatter, lead funnel, bar-chart race of categories
