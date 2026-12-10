@@ -50,8 +50,8 @@ and what should the business fix first?
   *Done when:* the printed row counts match the CSV row counts for every table.
 - [x] **1.4 Run the data-quality checks** in `sql/02_data_quality.sql`: row counts, orphan keys, duplicates, a NULL profile
   per column, and impossible timestamps (delivered before purchase). Record what you find.
-- [ ] **1.5 Fix the reference data:** build `geo_zip` (average lat/lng per zip prefix) and fill in the 2 untranslated categories by hand.
-- [ ] **1.6 Create the clean views:** `v_orders_clean` (delivered orders + derived fields), `v_reviews_latest`
+- [x] **1.5 Fix the reference data:** build `geo_zip` (average lat/lng per zip prefix) and fill in the 2 untranslated categories by hand.
+- [x] **1.6 Create the clean views:** `v_orders_clean` (delivered orders + derived fields), `v_reviews_latest`
   (latest review per order), `v_products_en` (English category names).
 - [ ] **1.7 Create the analysis views** in `sql/03_analysis_views.sql`, one at a time, checking each result:
   - [ ] `v_order_facts`: one row per order, with days late and seller–customer distance (haversine)

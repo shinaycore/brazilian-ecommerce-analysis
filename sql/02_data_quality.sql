@@ -1,10 +1,13 @@
 -- =====================================================================================
--- 02_data_quality.sql: data-quality checks on the loaded Olist tables
+-- 02_data_quality.sql: data-quality checks, then the cleaned tables and views built on them
 --
--- Read-only: every statement is a SELECT, so it is safe to re-run at any time.
--- Sections: A row counts, B keys and orphans, C duplicates, D missing values,
---           E impossible timestamps, F suspicious values, G date coverage.
--- Findings from running it are summarised at the bottom of this file.
+-- Sections A-G are read-only checks (SELECTs only):
+--   A row counts, B keys and orphans, C duplicates, D missing values,
+--   E impossible timestamps, F suspicious values, G date coverage.
+-- Section H builds what the rest of the project reads from:
+--   geo_zip (table), v_orders_clean, v_reviews_latest, v_products_en (views).
+-- The whole file is safe to re-run: H drops and recreates its objects.
+-- Findings from the checks are summarised at the bottom of this file.
 -- =====================================================================================
 
 USE olist;
@@ -236,6 +239,136 @@ SELECT
 FROM orders
 GROUP BY month, analysis_window
 ORDER BY month;
+
+
+-- -------------------------------------------------------------------------------------
+-- H. Cleaned table and views (they apply the decisions in the findings below)
+-- -------------------------------------------------------------------------------------
+
+-- H1. geo_zip: one map point per zip prefix.
+--     The raw table has ~53 rows per prefix and 42 points outside Brazil (F5). Drop
+--     those, then average the rest. City and state come from the most common value
+--     for the prefix: ROW_NUMBER() ranks each prefix's city/state pairs by frequency
+--     and keeps rank 1 (a "mode" in SQL).
+DROP TABLE IF EXISTS geo_zip;
+
+CREATE TABLE geo_zip (
+    zip_code_prefix  CHAR(5)     NOT NULL,
+    lat              DOUBLE      NOT NULL,
+    lng              DOUBLE      NOT NULL,
+    city             VARCHAR(50) NOT NULL,
+    state            CHAR(2)     NOT NULL,
+    n_points         INT         NOT NULL,
+    PRIMARY KEY (zip_code_prefix)
+) ENGINE = InnoDB;
+
+INSERT INTO geo_zip (zip_code_prefix, lat, lng, city, state, n_points)
+WITH inside_brazil AS (
+    SELECT *
+    FROM geolocation
+    WHERE geolocation_lat BETWEEN -34 AND 6
+      AND geolocation_lng BETWEEN -74 AND -34
+),
+point_avg AS (
+    SELECT geolocation_zip_code_prefix AS zip_code_prefix,
+           AVG(geolocation_lat)        AS lat,
+           AVG(geolocation_lng)        AS lng,
+           COUNT(*)                    AS n_points
+    FROM inside_brazil
+    GROUP BY geolocation_zip_code_prefix
+),
+place_ranked AS (
+    SELECT geolocation_zip_code_prefix AS zip_code_prefix,
+           geolocation_city            AS city,
+           geolocation_state           AS state,
+           ROW_NUMBER() OVER (PARTITION BY geolocation_zip_code_prefix
+                              ORDER BY COUNT(*) DESC, geolocation_city) AS rn
+    FROM inside_brazil
+    GROUP BY geolocation_zip_code_prefix, geolocation_city, geolocation_state
+)
+SELECT p.zip_code_prefix, p.lat, p.lng, r.city, r.state, p.n_points
+FROM point_avg p
+JOIN place_ranked r ON r.zip_code_prefix = p.zip_code_prefix AND r.rn = 1;
+
+
+-- H2. v_orders_clean: delivered orders only, one row per order, with derived fields.
+--     Excludes the 8 'delivered' orders without a delivered date (D1/E2).
+--     Delivery time is purchase -> customer, because carrier dates are unreliable (E1).
+--     Day counts compare calendar dates: the estimated date is always midnight, so
+--     comparing full timestamps would call a parcel delivered at 09:00 on its due
+--     day "late".
+CREATE OR REPLACE VIEW v_orders_clean AS
+SELECT
+    o.order_id,
+    o.customer_id,
+    c.customer_unique_id,
+    c.customer_zip_code_prefix,
+    c.customer_city,
+    c.customer_state,
+    o.order_purchase_timestamp,
+    DATE(o.order_purchase_timestamp)                                          AS purchase_date,
+    CAST(DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m-01') AS DATE)         AS purchase_month,
+    o.order_approved_at,
+    o.order_delivered_carrier_date,
+    o.order_delivered_customer_date,
+    o.order_estimated_delivery_date,
+    DATEDIFF(o.order_delivered_customer_date, o.order_purchase_timestamp)    AS delivery_days,
+    DATEDIFF(o.order_estimated_delivery_date, o.order_purchase_timestamp)    AS estimated_days,
+    -- positive = late by that many days, 0 = on the due date, negative = early
+    DATEDIFF(o.order_delivered_customer_date, o.order_estimated_delivery_date) AS days_late,
+    DATE(o.order_delivered_customer_date) > DATE(o.order_estimated_delivery_date) AS is_late,
+    o.order_purchase_timestamp >= '2017-01-01'
+        AND o.order_purchase_timestamp < '2018-09-01'                         AS in_analysis_window
+FROM orders o
+JOIN customers c ON c.customer_id = o.customer_id
+WHERE o.order_status = 'delivered'
+  AND o.order_delivered_customer_date IS NOT NULL;
+
+
+-- H3. v_reviews_latest: exactly one review per order (C2).
+--     ROW_NUMBER() numbers each order's reviews from newest to oldest; keeping row 1
+--     keeps the latest. review_pk breaks any remaining tie, so the result is stable.
+CREATE OR REPLACE VIEW v_reviews_latest AS
+WITH ranked AS (
+    SELECT r.*,
+           ROW_NUMBER() OVER (PARTITION BY r.order_id
+                              ORDER BY r.review_creation_date DESC,
+                                       r.review_answer_timestamp DESC,
+                                       r.review_pk DESC) AS rn
+    FROM order_reviews r
+)
+SELECT
+    order_id,
+    review_id,
+    review_score,
+    review_score <= 2                      AS is_bad_review,   -- 1-2 stars: the model's target
+    review_comment_message IS NOT NULL     AS has_comment,
+    review_comment_title,
+    review_comment_message,
+    review_creation_date,
+    review_answer_timestamp
+FROM ranked
+WHERE rn = 1;
+
+
+-- H4. v_products_en: products with English category names (D2, F4).
+--     The 610 products with no category get 'unknown' instead of being dropped, so
+--     their sales still count. A weight of 0 g is impossible, so NULLIF makes it NULL.
+CREATE OR REPLACE VIEW v_products_en AS
+SELECT
+    p.product_id,
+    COALESCE(p.product_category_name, 'unknown')            AS category_pt,
+    COALESCE(t.product_category_name_english, 'unknown')    AS category,
+    p.product_name_length,
+    p.product_description_length,
+    p.product_photos_qty,
+    NULLIF(p.product_weight_g, 0)                           AS weight_g,
+    p.product_length_cm,
+    p.product_height_cm,
+    p.product_width_cm,
+    p.product_length_cm * p.product_height_cm * p.product_width_cm AS volume_cm3
+FROM products p
+LEFT JOIN category_translation t ON t.product_category_name = p.product_category_name;
 
 
 -- =====================================================================================
