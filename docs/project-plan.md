@@ -26,7 +26,7 @@ and what should the business fix first?
   ```
 - [ ] Install **MySQL 8** (Server + Workbench) and create the database: `CREATE DATABASE olist CHARACTER SET utf8mb4;`
 - [ ] Copy `.env.example` to `.env` and fill in the MySQL login details (`.env` is git-ignored)
-- [ ] Download both Kaggle datasets and unzip every CSV into `data/raw/`:
+- [x] Download both Kaggle datasets and unzip every CSV into `data/raw/`:
   - https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce (9 CSVs)
   - https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist (2 CSVs)
 - [ ] Install **Power BI Desktop** and **MySQL Connector/NET** (Power BI needs it to connect to MySQL)
@@ -154,3 +154,5 @@ Connect to **MySQL** (not CSVs), so the report shows the database connection.
 Add a line here after each work session: date, what was done, what's next.
 
 - 2026-12-10: Dataset and stack chosen, repo scaffolded, plan written. **Next:** Phase 0 setup on the Windows PC.
+- 2026-12-10: Downloaded both Kaggle datasets (11 CSVs) into `data/raw/` (git-ignored). Added `reports/STEPS.md` as a
+  step-by-step checklist. **Next:** install Python 3.11+ and create `.venv`, install MySQL 8, then create `.env`.
