@@ -1,0 +1,24 @@
+# Only what the dashboard needs to run: installed by Render (render.yaml) and by CI.
+# requirements.txt includes this file and adds the database, analysis and notebook tools.
+# Pinned to the versions tested with Python 3.12 (December 2026).
+
+# Data
+pandas==3.1.2
+numpy==2.5.5
+pyarrow==26.0.1  # reads the Parquet files in data/processed/
+
+# Statistics used live on the pages
+scipy==1.18.1         # Delivery: Mann-Whitney U, chi-square
+scikit-learn==1.10.0  # Model: precision-recall curves
+
+# Web app
+dash==4.5.2
+dash-mantine-components==3.1.0
+dash-iconify==0.1.2
+dash-ag-grid==35.3.0
+plotly==7.2.0
+flask-compress==1.26  # Dash(compress=True): gzip/brotli for the page and its JavaScript
+gunicorn==27.0.1      # production web server on Render
+
+# Tests
+pytest==9.2.0

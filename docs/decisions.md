@@ -20,6 +20,15 @@ Maven Fuzzy Factory (a course dataset that many people use).
 
 ## Deployment
 - The Dash app runs on Render and reads Parquet files exported from the MySQL views
+- **Render setup lives in `render.yaml`** (a Blueprint), so it is versioned with the code instead of typed into a form:
+  free plan, gunicorn with **1 worker and 4 threads**. Each worker loads the app and the data separately; the whole
+  test suite (every page, ~300 callback runs) peaks at 336 MB in one process, so one worker fits the free plan's
+  512 MB, and threads let a page's ~6 callbacks run side by side. Health check: `/robots.txt`.
+- **Render installs `requirements-dashboard.txt`**, not the full `requirements.txt` (no Jupyter, SHAP, statsmodels or
+  MySQL drivers): a faster build and a smaller service. `requirements.txt` includes it, so each version is pinned in
+  one place. CI installs the same file, so a passing CI run shows the deploy has every package it needs.
+- **Deploys wait for CI** (`autoDeployTrigger: checksPass`): a push that fails the tests never reaches the live site.
+- The free plan sleeps after 15 minutes without visitors; the first visit after that takes about a minute to wake it.
 - Power BI is shared as the .pbix file, screenshots and a GIF ("Publish to web" needs a work account)
 
 ## MySQL schema (`sql/01_schema.sql`)

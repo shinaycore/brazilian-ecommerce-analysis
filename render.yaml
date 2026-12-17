@@ -1,0 +1,18 @@
+# Render Blueprint: the dashboard as a free web service. In Render: New > Blueprint > pick this repository.
+# The dashboard reads the committed Parquet files in data/processed/, so it needs no database or secrets.
+services:
+  - type: web
+    name: olist-dashboard
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: pip install -r requirements-dashboard.txt
+    # One worker: each worker process loads the app and the data again, and the free plan has 512 MB.
+    # Four threads let the ~6 callbacks a page fires at once run side by side within that worker.
+    startCommand: gunicorn dashboard.app:server --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT
+    healthCheckPath: /robots.txt  # a tiny response that still proves the app is up
+    autoDeployTrigger: checksPass  # deploy a push only after GitHub Actions passes
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10

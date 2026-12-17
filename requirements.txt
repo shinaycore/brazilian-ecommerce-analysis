@@ -1,9 +1,7 @@
 # Pinned to the versions tested with Python 3.12 (December 2026).
 
-# Data handling
-pandas==3.1.2
-numpy==2.5.5
-pyarrow==26.0.1
+# The dashboard and its tests (also everything Render and CI install)
+-r requirements-dashboard.txt
 
 # Database (MySQL)
 sqlalchemy==2.1.10
@@ -11,26 +9,12 @@ pymysql==1.2.4
 python-dotenv==1.2.4
 
 # Statistics and modelling
-scipy==1.18.1
 statsmodels==0.15.0
-scikit-learn==1.10.0
 shap==0.54.1
 
-# Charts
+# Charts for the notebooks
 matplotlib==3.11.2
 seaborn==0.13.2
-plotly==7.2.0
-
-# Dashboard and deployment
-dash==4.5.2
-dash-mantine-components==3.1.0
-dash-iconify==0.1.2
-dash-ag-grid==35.3.0
-gunicorn==27.0.1
-flask-compress==1.26  # Dash(compress=True): gzip/brotli for the page and its JavaScript
 
 # Notebooks
 jupyter==1.1.1
-
-# Tests
-pytest==9.2.0
