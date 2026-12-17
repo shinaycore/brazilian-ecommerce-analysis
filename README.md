@@ -15,7 +15,7 @@ free plan, which sleeps after 15 minutes without visitors, so the first visit af
 |---|---|---|
 | Database | MySQL 8 | Schema design, cleaning, analysis views (CTEs, window functions) |
 | Analysis | Python (pandas, SciPy, statsmodels, scikit-learn, SHAP) | EDA, hypothesis tests, bad-review / late-delivery model |
-| Web dashboard | Plotly Dash | Interactive, animated multi-page analysis app |
+| Web dashboard | Plotly Dash, Dash Mantine Components, deployed on Render | Interactive, animated multi-page analysis app |
 | BI report | Power BI | Executive KPI report (star schema, DAX) |
 | What-if model | Excel | Scenario model for business impact |
 
@@ -32,7 +32,25 @@ powerbi/       Power BI report (.pbix) and screenshots
 excel/         Excel what-if model
 reports/       findings, figures and recommendations memo
 docs/          design notes
+
+render.yaml                 Render deployment (Blueprint)
+requirements-dashboard.txt  packages the dashboard needs (used by Render and CI)
+requirements.txt            everything: dashboard + database, analysis and notebooks
 ```
+
+## Run the dashboard locally
+
+The dashboard reads the Parquet files committed in `data/processed/`, so it needs no database:
+
+```
+python -m venv .venv
+.venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
+pip install -r requirements-dashboard.txt
+python -m dashboard.app         # then open http://127.0.0.1:8050
+```
+
+Rebuilding the data from scratch (MySQL, the Kaggle CSVs and the notebooks) needs the full `requirements.txt`; the
+steps are in [reports/STEPS.md](reports/STEPS.md).
 
 ## Dashboard: tests and quality
 
@@ -47,7 +65,7 @@ They also check the interactions (shared links, clicks, CSV downloads) and that 
 GitHub Actions runs them on every push.
 
 ```
-python -m pip install -r requirements.txt
+pip install -r requirements-dashboard.txt
 pytest
 ```
 
@@ -69,13 +87,24 @@ mid-range phone on slow 4G; its performance score varies from run to run, so it 
 - **Performance:** the chart pages need Plotly's full charting library (about 1 MB compressed). Plotly's smaller builds
   leave out the treemap or the maps, which these pages use. On a desktop connection every page shows its first content
   in about 0.5 s.
-- On the live site (Render), the scores are the same: summary page 48 mobile and 87 desktop, Overview 21 and 46,
+- On the live site (Render) the scores are about the same: summary page 48 mobile and 87 desktop, Overview 21 and 46,
   Geography 33 desktop, with 100 for accessibility, best practices and SEO.
 - Details and the fixes Lighthouse led to are in [docs/decisions.md](docs/decisions.md#tests-and-quality-phase-45).
 
 ## Status
 
-🚧 In progress. See the [project plan](docs/project-plan.md) for phases and progress.
+🚧 In progress. See the [project plan](docs/project-plan.md) for every phase and the progress log.
+
+| Phase | Status |
+|---|---|
+| 0. Setup and data | ✅ Done |
+| 1. MySQL: schema, loading, data quality, analysis views | ✅ Done |
+| 2. Python analysis: notebooks 01–06 (EDA, retention, delivery tests, sellers, model) | ✅ Done |
+| 3. Parquet export for the dashboard | ✅ Done |
+| 4. Dash dashboard: 8 pages, tests and CI, Lighthouse, live on Render | ✅ Done |
+| 5. Power BI executive report | Next |
+| 6. Excel what-if model (optional) | To do |
+| 7. Findings memo and final README | To do |
 
 ## Data
 
