@@ -244,3 +244,11 @@ Add a line here after each work session: date, what was done, what's next.
   people landed in different segments. Switched to `CEIL(5 * CUME_DIST())` (ties share a score, results are
   reproducible), sorted the RFM export, and re-ran notebook 03 (shares moved by at most 0.4 points; conclusions
   unchanged). See `docs/decisions.md`. **Next:** 4.5 tests and CI.
+- 2026-12-18: Phase 4.5 done. `tests/`: 295 pytest tests that run every callback over HTTP like the browser (page
+  load, 5 filter cases down to no orders, slider ends, toggle options, both themes, clicks, downloads, notebook
+  statistics). Checked by breaking the app on purpose, which led to one more test. GitHub Actions runs them on every
+  push. Lighthouse on every page (mobile median of 3, desktop, both themes) led to: compressed responses
+  (flask-compress), a feedback loop fixed in `countup.js`, per-page meta descriptions, robots.txt, `lang`, screen-reader
+  names on the menu and slider thumbs, and computed contrast fixes in both themes. Accessibility, best practices and SEO
+  are 100 (95 on the two AG Grid pages); chart-page performance is limited by Plotly's bundle. Scores in the README.
+  **Next:** 4.6 deploy to Render.

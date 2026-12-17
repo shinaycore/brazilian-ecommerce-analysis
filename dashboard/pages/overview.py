@@ -12,7 +12,8 @@ from dashboard.components import chart_card, icon, kpi_card, loading, page_heade
 from dashboard.theme import BAD, SEQUENTIAL, SERIES, SURFACE, alpha, mode_of, style
 
 dash.register_page(__name__, path="/overview", name="Overview", order=1, icon="chart-line",
-                   title="Overview · Olist analytics")
+                   title="Overview · Olist analytics",
+                   description="Olist revenue, orders and average order value by month, the top product categories and when customers shop.")
 
 METRICS = {"revenue": "Revenue (R$)", "orders": "Orders", "aov": "Average order value (R$)"}
 

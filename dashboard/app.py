@@ -18,9 +18,24 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700"
          "&family=JetBrains+Mono:wght@500;600&display=swap")
 REPO_URL = "https://github.com/shinaycore/brazilian-ecommerce-analysis"
 
+# Each page's <meta name="description"> (and its link-preview tags) comes from description= in its register_page.
 app = Dash(__name__, use_pages=True, external_stylesheets=[FONTS], suppress_callback_exceptions=True,
-           title="Olist E-Commerce Analytics", update_title=None)
+           title="Olist E-Commerce Analytics", update_title=None,
+           compress=True)  # gzip/brotli responses (flask-compress): the JavaScript bundles shrink to about a quarter
 server = app.server  # for gunicorn
+
+
+@dash.hooks.index()
+def set_page_language(index_html: str) -> str:
+    """Declare the page language, for screen readers and translation. Registered after Mantine's own index hook,
+    which rewrites the bare <html> tag, so it runs after it and adds to that tag instead of replacing it."""
+    return index_html.replace("<html", '<html lang="en"', 1)
+
+
+@server.route("/robots.txt")
+def robots_txt():
+    # Without this route the request falls through to the app and returns the dashboard's HTML.
+    return "User-agent: *\nAllow: /\n", 200, {"Content-Type": "text/plain; charset=utf-8"}
 
 
 def nav_links():
@@ -61,7 +76,7 @@ header = dmc.AppShellHeader(
     dmc.Group(
         [
             dmc.Group([
-                dmc.Burger(id="burger", hiddenFrom="md", size="sm"),
+                dmc.Burger(id="burger", hiddenFrom="md", size="sm", **{"aria-label": "Open the navigation menu"}),
                 dmc.ThemeIcon(icon("shopping-cart", 20), size=34, radius="md", variant="filled"),
                 html.Div([
                     dmc.Text("Olist E-Commerce Analytics", fw=700, size="md", lh=1.1),

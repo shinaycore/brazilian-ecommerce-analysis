@@ -13,7 +13,7 @@ MODES = ("light", "dark")
 # Page colours: Gruvbox's own values. Also defined as CSS variables in assets/style.css (keep the two in step).
 SURFACE = {
     "light": {"bg": "#f2e5bc", "card": "#f9f5d7", "card_2": "#ebdbb2", "border": "#d5c4a1",
-              "text": "#3c3836", "muted": "#7c6f64", "accent": "#af3a03"},
+              "text": "#3c3836", "muted": "#685e56", "accent": "#af3a03"},  # muted: 4.6:1, see style.css
     "dark": {"bg": "#1d2021", "card": "#282828", "card_2": "#32302f", "border": "#3c3836",
              "text": "#ebdbb2", "muted": "#a89984", "accent": "#fe8019"},
 }

@@ -1,4 +1,6 @@
 """Every page is registered, served and rendered."""
+import re
+
 import dash
 import pytest
 
@@ -50,6 +52,34 @@ def test_every_page_renders_its_whole_layout(dash_client, path):
     rendered = dash_client.render_page(path)
     assert ids_in(rendered) == set(components_by_id(page["layout"]))
     assert PAGES[path] in text_of(rendered) or path == "/"  # the summary page has its own headline
+
+
+def test_the_page_declares_its_language_and_keeps_the_theme_preloader(dash_client):
+    html = dash_client.http.get("/").get_data(as_text=True)
+    tag = html[html.index("<html"):html.index(">", html.index("<html"))]
+    assert 'lang="en"' in tag
+    assert "data-mantine-color-scheme='loading'" in tag  # Mantine's hook still found its <html> tag
+
+
+@pytest.mark.parametrize("path", PAGES)
+def test_every_page_has_one_non_empty_description(dash_client, path):
+    html = dash_client.http.get(path).get_data(as_text=True)
+    descriptions = re.findall(r'<meta name="description" content="([^"]*)"', html)
+    assert len(descriptions) == 1 and 50 <= len(descriptions[0]) <= 160, descriptions
+
+
+def test_robots_txt_is_a_text_file_not_the_app(dash_client):
+    r = dash_client.http.get("/robots.txt")
+    assert r.status_code == 200
+    assert r.headers["Content-Type"].startswith("text/plain")
+    assert r.get_data(as_text=True).startswith("User-agent: *")
+
+
+def test_scripts_are_sent_compressed(dash_client):
+    html = dash_client.http.get("/").get_data(as_text=True)
+    script = next(part for part in html.split('"') if "react-dom" in part and part.endswith(".js"))
+    r = dash_client.http.get(script, headers={"Accept-Encoding": "gzip, br"})
+    assert r.headers.get("Content-Encoding") in ("gzip", "br")
 
 
 def test_a_page_renders_with_filters_in_the_url(dash_client):

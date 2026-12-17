@@ -1,5 +1,7 @@
 # Olist E-Commerce Analytics
 
+[![tests](https://github.com/shinaycore/brazilian-ecommerce-analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/shinaycore/brazilian-ecommerce-analysis/actions/workflows/tests.yml)
+
 An end-to-end data analytics case study of the **Olist Brazilian E-Commerce** marketplace (about 100k orders, 2016–2018).
 
 > **Central question:** 97% of customers never place a second order. What drives this, and what should the business fix first?
@@ -22,11 +24,49 @@ sql/           MySQL schema, load scripts and analysis views
 notebooks/     Python analysis notebooks
 src/           reusable Python code (DB connection, data prep)
 dashboard/     Plotly Dash web app
+tests/         pytest suite for the dashboard (run by GitHub Actions on every push)
 powerbi/       Power BI report (.pbix) and screenshots
 excel/         Excel what-if model
 reports/       findings, figures and recommendations memo
 docs/          design notes
 ```
+
+## Dashboard: tests and quality
+
+**Tests:** `pytest` runs 295 tests in about 15 seconds, with no database needed (the dashboard reads the Parquet files
+in `data/processed/`). They call every callback the way the browser does:
+- on page load;
+- under five filter cases, from all data down to no matching orders;
+- at both ends of every slider, and with every toggle option;
+- in light and dark mode.
+
+They also check the interactions (shared links, clicks, CSV downloads) and that the statistics match the notebooks.
+GitHub Actions runs them on every push.
+
+```
+python -m pip install -r requirements.txt
+pytest
+```
+
+**Lighthouse** (13.9, run locally on a production-mode server, 18 Dec 2026). Mobile is Lighthouse's default simulated
+mid-range phone on slow 4G; its performance score varies from run to run, so it is the median of 3 runs.
+
+| Page | Performance, mobile | Performance, desktop | Accessibility | Best practices | SEO |
+|---|---|---|---|---|---|
+| Executive summary | 47 | 88–94 | 100 | 100 | 100 |
+| Methodology | 46 | 69–82 | 100 | 100 | 100 |
+| Customers | 37 | 33 | 95 | 100 | 100 |
+| Geography | 37 | 18–44 | 95 | 100 | 100 |
+| Delivery & satisfaction | 32 | 35–40 | 100 | 100 | 100 |
+| Overview | 16 | 40–44 | 100 | 100 | 100 |
+| Sellers & funnel | 16 | 34–39 | 100 | 100 | 100 |
+| Model & what-if | 11 | 31–38 | 100 | 100 | 100 |
+
+- **Accessibility** is checked in both themes. The two 95s come from the table library's (AG Grid) own header markup.
+- **Performance:** the chart pages need Plotly's full charting library (about 1 MB compressed). Plotly's smaller builds
+  leave out the treemap or the maps, which these pages use. On a desktop connection every page shows its first content
+  in about 0.5 s.
+- Details and the fixes Lighthouse led to are in [docs/decisions.md](docs/decisions.md#tests-and-quality-phase-45).
 
 ## Status
 

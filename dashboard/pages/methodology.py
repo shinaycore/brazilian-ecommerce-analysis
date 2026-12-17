@@ -7,7 +7,8 @@ from dashboard import data
 from dashboard.components import icon, page_header
 
 dash.register_page(__name__, path="/methodology", name="Methodology", order=7, icon="book",
-                   title="Methodology · Olist analytics")
+                   title="Methodology · Olist analytics",
+                   description="How the Olist dashboard is built: MySQL to Python to Parquet to Dash, data caveats and the statistical methods.")
 
 PIPELINE = [
     ("database", "MySQL 8", "11 tables, foreign keys and CHECK constraints; data-quality checks; 8 analysis views "

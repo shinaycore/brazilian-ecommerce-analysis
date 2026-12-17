@@ -63,6 +63,7 @@ def kpi_card(label: str, value: float, text: str, fmt: str, icon_name: str,
         good = up == good_when_up
         badge = dmc.Badge(
             delta_fmt.format(delta), variant="light", color="teal" if good else "red",
+            className="delta-good" if good else "delta-bad",  # light-mode text colours with enough contrast
             leftSection=icon("arrow-up-right" if up else "arrow-down-right", 12), size="sm",
         )
     return dmc.Card(

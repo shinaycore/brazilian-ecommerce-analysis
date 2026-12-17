@@ -17,7 +17,8 @@ from dashboard.components import chart_card, fixed_badge, icon, kpi_card, loadin
 from dashboard.theme import BAD, NEUTRAL, SERIES, SURFACE, alpha, mode_of, style
 
 dash.register_page(__name__, path="/delivery", name="Delivery & satisfaction", order=3, icon="truck-delivery",
-                   title="Delivery & satisfaction · Olist analytics")
+                   title="Delivery & satisfaction · Olist analytics",
+                   description="How late deliveries relate to 1-2 star reviews at Olist, with live Mann-Whitney and chi-square tests by threshold.")
 
 # Notebook 04: logistic regression of a 1-2 star review on lateness bands, controlling for price, freight ratio,
 # items, several sellers and category. Odds ratio vs on-time orders (95% CI), and average marginal effect.
@@ -38,7 +39,7 @@ layout = html.Div([
         ], justify="space-between"),
         dmc.Slider(id="dl-threshold", min=1, max=15, step=1, value=1, mt="md", mb="lg", size="md",
                    marks=[{"value": v, "label": f"{v} d"} for v in (1, 3, 5, 7, 10, 15)], label=None,
-                   **{"aria-label": "Days after the promised date that count as late"}),
+                   thumbLabel="Days after the promised date that count as late"),  # the thumb is the focusable part
     ], className="fade-in", mb="lg"),
     loading(html.Div(id="dl-kpis"), min_height=110),
     dmc.Grid([

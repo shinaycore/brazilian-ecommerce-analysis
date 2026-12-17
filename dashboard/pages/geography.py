@@ -17,7 +17,8 @@ from dashboard.components import (GRAPH_CONFIG, EMPTY_FIGURE, chart_card, csv_bu
 from dashboard.theme import SEQUENTIAL, SERIES, SURFACE, alpha, mode_of, style
 
 dash.register_page(__name__, path="/geography", name="Geography", order=4, icon="map-2",
-                   title="Geography · Olist analytics")
+                   title="Geography · Olist analytics",
+                   description="Olist orders, revenue and delivery by Brazilian state on an animated map, and where sellers ship from.")
 
 METRICS = {  # key: (label, format for hover, minimum orders for the value to be shown)
     "orders": ("Orders", "{:,.0f}", 1),

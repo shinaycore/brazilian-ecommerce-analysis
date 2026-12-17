@@ -145,3 +145,42 @@ Based on profiling the raw CSVs:
 - **Phone layout** checked with Chrome's device emulation at 390 px (a real 390 px window isn't possible: Chrome's
   minimum window width is ~500 px). No page scrolls sideways; wide tables scroll inside their card; tall maps and the
   race get shorter heights below 600 px.
+
+## Tests and quality (Phase 4.5)
+- **Tests call callbacks over HTTP, the way the browser does** (`tests/helpers.py`): read `/_dash-dependencies`, POST
+  the inputs to `/_dash-update-component`. That covers Dash's routing, `ctx.triggered_id` and the JSON the browser gets,
+  with no browser and no database, so CI only needs Python and the committed Parquet files. Inputs a test doesn't set
+  take their starting value from the page layouts. Not covered: the browser-only scripts in `assets/` (CSV export,
+  treemap clicks, count-up), which were checked by hand in Phase 4.4.
+- **What the 295 tests check:** every page renders its whole layout; every callback runs on page load, under five
+  filter cases (all data, a typical filter, one month, 4 orders, no orders), at both ends of every slider, for every
+  toggle option and in both themes; no text shows NaN/inf; with no matching orders every insight says so; URL ↔
+  filters, reset, map and treemap clicks, CSV downloads; and the statistics that must equal notebooks 04–06.
+- **The suite was tested by breaking the app on purpose** (flipped the sign of Cliff's δ, stopped the URL sync, removed
+  an empty-data guard). The first two failed the right tests; the third didn't, because without the guard the chart
+  showed "1 of 0 categories make 80%" rather than crashing. That led to the "every insight says so" test.
+- **The map ignores the state filter on purpose** (every state stays visible and clickable; selected ones are outlined),
+  so it is the one chart exempt from "no data when no orders match". A test pins that behaviour instead.
+- **Lighthouse** is run locally on a production-mode server (`debug=False`): every page, mobile (median of 3 runs, the
+  mobile score varies between runs) and desktop, and accessibility in both themes (headless Chrome renders dark mode;
+  the light run forces `prefers-color-scheme: light`). Scores are in the README.
+- **Fixes from Lighthouse:**
+  - Responses are compressed (`Dash(compress=True)`, which uses the small `flask-compress` package, added to
+    `requirements.txt`): the summary page went from 3.9 MB to 1.1 MB. gunicorn on Render does not compress by itself.
+  - `assets/countup.js` set itself off: each animation frame's text update triggered its own observer, which then
+    searched the whole page. It now reacts only to new elements or a changed value.
+  - Each page has its own meta description (`register_page(description=...)`, which also fills the link-preview tags);
+    `/robots.txt` is a real file instead of the app's HTML; `<html lang="en">` is added by an index hook that runs after
+    Mantine's, which rewrites the bare `<html>` tag (a test checks both survive).
+  - Screen-reader names on the menu button and on the slider thumbs (`thumbLabel`: an `aria-label` on the slider only
+    reached the wrapper, not the focusable thumb).
+  - Contrast, all computed rather than picked by eye: the summary page's accent colours have text-only variants
+    (`--gb-*-text`, mixed towards the text colour until 4.6:1 on every background they sit on, in both themes); the light
+    theme's muted grey is `#685e56` instead of Gruvbox's `#7c6f64` (3.5:1); the KPI change badges are slightly darker in
+    light mode (Mantine's teal-on-teal was 4.33:1). Badge contrast was also measured in a real browser.
+- **Not fixed, by choice:**
+  - Chart pages score lower on performance than the text pages: they need Plotly's full library (about 1 MB
+    compressed). Plotly's smaller partial bundles leave out either the treemap or the maps, which the pages use.
+  - AG Grid's header markup fails `aria-required-children` (accessibility 95 on the two pages with a table); it is the
+    library's own markup.
+  - Lighthouse's new "agentic browsing" category (llms.txt and similar) is not targeted.

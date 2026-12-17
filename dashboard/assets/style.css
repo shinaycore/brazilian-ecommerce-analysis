@@ -5,11 +5,15 @@
   --gb-card-2: #ebdbb2;
   --gb-border: #d5c4a1;
   --gb-text: #3c3836;
-  --gb-muted: #7c6f64;
+  --gb-muted: #685e56;  /* Gruvbox's #7c6f64, darkened to reach 4.6:1 on every light surface */
   --gb-accent: #af3a03;
-  /* Gruvbox "faded" accents: readable as text on the light background */
+  /* Gruvbox "faded" accents, for fills and borders */
   --gb-red: #9d0006; --gb-orange: #af3a03; --gb-blue: #076678;
   --gb-purple: #8f3f71; --gb-yellow: #b57614; --gb-aqua: #427b58;
+  /* The same accents as text: mixed towards --gb-text until they reach 4.6:1 contrast (WCAG AA is 4.5) on every
+     background they sit on (the card, a tinted tag, a tinted box). Computed, not picked by eye. */
+  --gb-red-text: #9d0006; --gb-orange-text: #9a3a0c; --gb-blue-text: #0c6171;
+  --gb-purple-text: #883e6c; --gb-yellow-text: #755526; --gb-aqua-text: #40614b;
 }
 :root[data-mantine-color-scheme="dark"] {
   --gb-bg: #1d2021;
@@ -19,9 +23,12 @@
   --gb-text: #ebdbb2;
   --gb-muted: #a89984;
   --gb-accent: #fe8019;
-  /* Gruvbox "bright" accents: readable as text on the dark background */
+  /* Gruvbox "bright" accents, for fills and borders */
   --gb-red: #fb4934; --gb-orange: #fe8019; --gb-blue: #83a598;
   --gb-purple: #d3869b; --gb-yellow: #fabd2f; --gb-aqua: #8ec07c;
+  /* As text (see the light theme above) */
+  --gb-red-text: #f57e61; --gb-orange-text: #fe8019; --gb-blue-text: #8eab9b;
+  --gb-purple-text: #d6909e; --gb-yellow-text: #fabd2f; --gb-aqua-text: #8ec07c;
 }
 
 /* Map Gruvbox onto Mantine's own variables, so every component follows the theme. */
@@ -130,17 +137,26 @@ a.finding-card:focus-visible { outline: 2px solid var(--gb-accent); outline-offs
   display: inline-flex; align-items: center; gap: 5px;
   padding: 2px 9px; border-radius: 999px;
   font-size: 11px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase;
-  color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent-text); background: color-mix(in srgb, var(--accent) 14%, transparent);
 }
 .reco {
   border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 12px;
   background: color-mix(in srgb, var(--accent) 8%, var(--gb-card-2));
 }
-.reco-title { color: var(--accent); font-weight: 650; font-size: 13px; display: flex; gap: 6px; align-items: center; }
-.accent-link { color: var(--accent); font-weight: 550; font-size: 14px; }
-.acc-red { --accent: var(--gb-red); }       .acc-orange { --accent: var(--gb-orange); }
-.acc-blue { --accent: var(--gb-blue); }     .acc-purple { --accent: var(--gb-purple); }
-.acc-yellow { --accent: var(--gb-yellow); } .acc-aqua { --accent: var(--gb-aqua); }
+.reco-title { color: var(--accent-text); font-weight: 650; font-size: 13px; display: flex; gap: 6px; align-items: center; }
+.accent-link { color: var(--accent-text); font-weight: 550; font-size: 14px; }
+/* KPI change badges in light mode: Mantine's teal-9 on teal-1 is 4.33:1 and red-9 on red-1 just 4.51:1, so the text
+   is darkened a little (same hue) to reach 4.6:1. Mantine sets the badge colour inline, hence !important. */
+:root[data-mantine-color-scheme="light"] .delta-good { color: #087a57 !important; }
+:root[data-mantine-color-scheme="light"] .delta-bad { color: #c52929 !important; }
+
+/* --accent colours fills and borders; --accent-text is the same hue with enough contrast to be read */
+.acc-red { --accent: var(--gb-red); --accent-text: var(--gb-red-text); }
+.acc-orange { --accent: var(--gb-orange); --accent-text: var(--gb-orange-text); }
+.acc-blue { --accent: var(--gb-blue); --accent-text: var(--gb-blue-text); }
+.acc-purple { --accent: var(--gb-purple); --accent-text: var(--gb-purple-text); }
+.acc-yellow { --accent: var(--gb-yellow); --accent-text: var(--gb-yellow-text); }
+.acc-aqua { --accent: var(--gb-aqua); --accent-text: var(--gb-aqua-text); }
 
 /* ---- AG Grid: its default theme reads these variables, so the table follows the Gruvbox scheme ---- */
 .gruv-grid {

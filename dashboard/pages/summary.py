@@ -8,7 +8,8 @@ from dashboard import data
 from dashboard.components import count_up, fixed_badge, icon, page_header
 
 dash.register_page(__name__, path="/", name="Executive summary", order=0, icon="layout-dashboard",
-                   title="Executive summary · Olist analytics")
+                   title="Executive summary · Olist analytics",
+                   description="Six findings from 96,000 Olist marketplace orders (Brazil, 2017-2018), each with the number behind it and a recommendation.")
 
 FINDINGS = [
     {
@@ -77,7 +78,7 @@ def finding_card(f: dict, i: int):
                 html.Div([html.Div([icon("bulb", 15), "Recommendation"], className="reco-title"),
                           dmc.Text(f["action"], size="sm", mt=4)], className="reco", style={"marginTop": 16}),
                 dmc.Group([html.Span("See the evidence", className="accent-link"), icon("arrow-right", 16)],
-                          gap=4, mt="md", c="var(--accent)"),
+                          gap=4, mt="md", c="var(--accent-text)"),
             ],
             className=f"card-hover acc-{f['color']}", h="100%",
         ),

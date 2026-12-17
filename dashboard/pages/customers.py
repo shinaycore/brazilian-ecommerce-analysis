@@ -16,7 +16,8 @@ from dashboard.components import chart_card, icon, kpi_card, loading, no_data, p
 from dashboard.theme import SEQUENTIAL, SERIES, SURFACE, mode_of, style
 
 dash.register_page(__name__, path="/customers", name="Customers", order=2, icon="users",
-                   title="Customers · Olist analytics")
+                   title="Customers · Olist analytics",
+                   description="Olist repeat purchases, monthly cohort retention and RFM customer segments, with a searchable table of customers.")
 
 # From the SQL rules in v_rfm (sql/03_analysis_views.sql), most valuable first
 SEGMENTS = {

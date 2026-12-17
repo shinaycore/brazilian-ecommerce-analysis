@@ -33,8 +33,13 @@
     requestAnimationFrame(step);
   }
 
-  const observer = new MutationObserver(function () {
-    document.querySelectorAll(".countup").forEach(animate);
+  // React only to a changed data-value or to new elements. Each animation frame rewrites the number's text, which is
+  // also a DOM change; without this filter every frame would set the observer off and search the whole page again.
+  const observer = new MutationObserver(function (mutations) {
+    const relevant = mutations.some(function (m) {
+      return m.type === "attributes" || Array.prototype.some.call(m.addedNodes, function (n) { return n.nodeType === 1; });
+    });
+    if (relevant) document.querySelectorAll(".countup").forEach(animate);
   });
   function start() {
     observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-value"] });

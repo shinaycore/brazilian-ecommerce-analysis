@@ -21,7 +21,8 @@ from dashboard.components import (GRAPH_CONFIG, chart_card, csv_button, fixed_ba
 from dashboard.theme import BAD, NEUTRAL, SERIES, SURFACE, alpha, mode_of, style
 
 dash.register_page(__name__, path="/model", name="Model & what-if", order=6, icon="brain",
-                   title="Model & what-if · Olist analytics")
+                   title="Model & what-if · Olist analytics",
+                   description="A model that flags Olist orders likely to get a bad review: precision-recall, SHAP drivers and what-if scenarios.")
 
 CHOSEN = "gradient boosting"
 MODELS = ["logistic regression", "random forest", "gradient boosting"]
@@ -32,7 +33,8 @@ def slider(id_, label, value, min_, max_, step, marks, unit):
         dmc.Group([dmc.Text(label, size="sm", fw=500), dmc.Badge(id=f"{id_}-value", variant="light")],
                   justify="space-between"),
         dmc.Slider(id=id_, value=value, min=min_, max=max_, step=step, mt=6, mb="xl", label=None,
-                   marks=[{"value": m, "label": f"{m}{unit}"} for m in marks], **{"aria-label": label}),
+                   marks=[{"value": m, "label": f"{m}{unit}"} for m in marks],
+                   thumbLabel=label),  # the screen-reader name goes on the thumb, the focusable part
     ])
 
 

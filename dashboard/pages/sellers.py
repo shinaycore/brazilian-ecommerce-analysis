@@ -18,7 +18,8 @@ from dashboard.components import (GRAPH_CONFIG, chart_card, csv_button, fixed_ba
 from dashboard.theme import BAD, NEUTRAL, SEQUENTIAL, SERIES, SURFACE, alpha, mode_of, style
 
 dash.register_page(__name__, path="/sellers", name="Sellers & funnel", order=5, icon="building-store",
-                   title="Sellers & funnel · Olist analytics")
+                   title="Sellers & funnel · Olist analytics",
+                   description="How concentrated Olist seller revenue is (Lorenz curve, Gini), sellers with excess bad reviews, and the lead funnel.")
 
 MIN_ORDERS = 20      # sellers with fewer orders have too noisy a bad-review rate for the scatter
 HIGHLIGHT = 10       # sellers with the most excess bad reviews, drawn in red
