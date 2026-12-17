@@ -49,8 +49,15 @@ Based on profiling the raw CSVs:
 - Orders = delivered orders only; trend views use the 2017-01 to 2018-08 window.
 - An order's **main seller and category** come from its most expensive item (1.3% of orders have several sellers); its
   **payment type** comes from its largest payment.
-- RFM: recency and monetary use `NTILE(5)`; **frequency uses fixed bands** (1 order / 2 / 3+), because 97% of people have
-  one order and `NTILE` would split identical people at random. Recency is measured from 2018-09-01.
+- RFM: recency and monetary are scored 1–5 with `CEIL(5 * CUME_DIST())`; **frequency uses fixed bands** (1 order / 2 / 3+),
+  because 97% of people have one order. Recency is measured from 2018-09-01.
+  - *Changed 2026-12-17 (was `NTILE(5)`).* `NTILE` makes exactly equal groups, so where many people share a value at a
+    boundary (spend of R$ 39.90 / 69.90 / 109.90 / 179.90, four purchase dates: about 4,100 people) it split them between
+    two scores in whatever order MySQL read the rows. A rebuild on a second PC moved about 300 people between segments.
+    `CUME_DIST` gives tied values the same rank, so equal people always get the same score and every run matches. The cost:
+    groups are roughly, not exactly, a fifth each (19.6–20.3%). Segment shares moved by at most 0.4 points (e.g. Lost big
+    spenders 14.7% → 14.9% of people); the conclusions in notebook 03 are unchanged.
+  - The export sorts `rfm.parquet` by customer, so re-exporting gives a byte-identical file.
 - Distance uses the haversine formula, written out so it can be explained; it matches MySQL's `ST_Distance_Sphere`
   (São Paulo → Rio: 360.5 km both ways).
 - The views are nested (for example `v_monthly_kpis` reads `v_order_facts`), so heavy ones take 10–25 s. That's fine for

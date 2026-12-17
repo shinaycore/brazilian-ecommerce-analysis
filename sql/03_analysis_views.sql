@@ -195,9 +195,11 @@ WHERE cohort_month BETWEEN '2017-01-01' AND '2018-08-01';
 
 -- -------------------------------------------------------------------------------------
 -- 4. v_rfm: Recency, Frequency, Monetary value per person, scored 1-5, plus a segment
---    Technique: NTILE(5) splits people into 5 equal-sized groups by recency and by spend.
---    Frequency is scored with CASE instead: about 97% of people have exactly one order,
---    and NTILE would split those identical people into different "scores" at random.
+--    Technique: recency and spend are scored 1-5 with CEIL(5 * CUME_DIST()): roughly equal
+--    fifths, but people with the same value always share a score. NTILE(5) makes exactly
+--    equal groups and so splits a tie at a boundary (e.g. everyone who spent R$ 69.90) in
+--    whatever order MySQL reads the rows, so two runs could give different segments.
+--    Frequency is scored with CASE: about 97% of people have exactly one order.
 --    Recency is measured from 2018-09-01, the day after the analysis window ends.
 -- -------------------------------------------------------------------------------------
 CREATE OR REPLACE VIEW v_rfm AS
@@ -214,11 +216,12 @@ WITH customer_stats AS (
 scored AS (
     SELECT c.*,
            DATEDIFF('2018-09-01', c.last_purchase)          AS recency_days,
-           NTILE(5) OVER (ORDER BY c.last_purchase)          AS r_score,   -- 5 = most recent
+           -- CEIL returns a DOUBLE here, so cast back to a whole number
+           CAST(CEIL(5 * CUME_DIST() OVER (ORDER BY c.last_purchase)) AS SIGNED) AS r_score,  -- 5 = most recent
            CASE WHEN c.frequency = 1 THEN 1
                 WHEN c.frequency = 2 THEN 3
-                ELSE 5 END                                   AS f_score,
-           NTILE(5) OVER (ORDER BY c.monetary)               AS m_score    -- 5 = highest spend
+                ELSE 5 END                                                       AS f_score,
+           CAST(CEIL(5 * CUME_DIST() OVER (ORDER BY c.monetary)) AS SIGNED)      AS m_score   -- 5 = highest spend
     FROM customer_stats c
 )
 SELECT

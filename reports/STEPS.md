@@ -57,7 +57,7 @@ and what should the business fix first?
   - [x] `v_order_facts`: one row per order, with days late and seller–customer distance (haversine)
   - [x] `v_monthly_kpis`: revenue, orders, AOV, new customers, MoM % (`LAG`), running total (`SUM() OVER`)
   - [x] `v_cohort_retention`: first-purchase month × months since first purchase
-  - [x] `v_rfm`: recency, frequency, monetary with `NTILE(5)` scores and segment labels
+  - [x] `v_rfm`: recency, frequency, monetary with 1–5 scores (`CUME_DIST`, ties share a score) and segment labels
   - [x] `v_delivery_sla`: on-time %, average days late and average review score by state / month / category
   - [x] `v_category_perf`: revenue rank and Pareto cumulative %, share of bad reviews
   - [x] `v_seller_perf`: revenue, late %, `DENSE_RANK`, `NTILE(10)` decile

@@ -37,7 +37,7 @@ ORDERS_SQL = """
 VIEWS = {
     "monthly_kpis": "SELECT * FROM v_monthly_kpis",
     "cohort_retention": "SELECT * FROM v_cohort_retention",
-    "rfm": "SELECT * FROM v_rfm",
+    "rfm": "SELECT * FROM v_rfm ORDER BY customer_unique_id",  # fixed row order, so re-exports match
     "delivery_sla": "SELECT * FROM v_delivery_sla",
     "category_perf": "SELECT * FROM v_category_perf",
     "seller_perf": "SELECT * FROM v_seller_perf",

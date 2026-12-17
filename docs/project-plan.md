@@ -68,7 +68,7 @@ Each view must show real SQL skill (CTEs, window functions, CASE, date maths). T
 | `v_order_facts` | One row per order: customer, revenue, freight, items, payment type, instalments, review score, purchase→delivery days, **days late** (delivered − estimated), seller–customer distance (km) | Multi-table joins, aggregation before joining, haversine formula |
 | `v_monthly_kpis` | Monthly revenue, orders, average order value, new customers, MoM % growth, running total | `LAG`, `SUM() OVER` |
 | `v_cohort_retention` | Customers by first-purchase month × months since first purchase | CTE + `MIN() OVER (PARTITION BY ...)`, `TIMESTAMPDIFF` |
-| `v_rfm` | Recency, frequency and monetary value per customer, with `NTILE(5)` scores and segment labels | `NTILE`, CASE |
+| `v_rfm` | Recency, frequency and monetary value per customer, with 1–5 scores (`CUME_DIST`, so ties share a score) and segment labels | `CUME_DIST`, CASE |
 | `v_delivery_sla` | On-time %, average days late and average review score, by state / month / category | Conditional aggregation |
 | `v_category_perf` | Revenue, orders, average review and share of bad reviews per category, with a revenue rank and a Pareto cumulative % | `RANK`, `SUM() OVER (ORDER BY ...)` |
 | `v_seller_perf` | Per seller: revenue, orders, average review, late %, rank, revenue decile | `DENSE_RANK`, `NTILE(10)` |
@@ -237,3 +237,10 @@ Add a line here after each work session: date, what was done, what's next.
 - 2026-12-10: Phase 4.4 polish: CSV download on every chart (in the browser, from the chart's own data) and PNG on
   every chart, Plotly transitions disabled for reduced-motion users, phone layout checked at 390 px on every page
   (map and race heights, scrolling tables, a legend that wraps). **Next:** 4.5 tests and CI.
+- 2026-12-17: Set up a second PC (Git, Python 3.12.10, MySQL 8.4.9) and rebuilt the whole pipeline from the Kaggle
+  CSVs: all row counts match, and 9 of the 10 exported Parquet files came out identical (the 3 model files come from
+  notebook 06 and were not rebuilt). The exception exposed a bug: `v_rfm`
+  scored recency and spend with `NTILE(5)`, which splits tied values at a boundary in arbitrary row order, so about 300
+  people landed in different segments. Switched to `CEIL(5 * CUME_DIST())` (ties share a score, results are
+  reproducible), sorted the RFM export, and re-ran notebook 03 (shares moved by at most 0.4 points; conclusions
+  unchanged). See `docs/decisions.md`. **Next:** 4.5 tests and CI.
