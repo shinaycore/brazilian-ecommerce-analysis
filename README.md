@@ -6,6 +6,9 @@ An end-to-end data analytics case study of the **Olist Brazilian E-Commerce** ma
 
 > **Central question:** 97% of customers never place a second order. What drives this, and what should the business fix first?
 
+**Live dashboard: [olist-dashboard-3fx4.onrender.com](https://olist-dashboard-3fx4.onrender.com/)**. It runs on Render's
+free plan, which sleeps after 15 minutes without visitors, so the first visit after that can take about a minute.
+
 ## Tech stack
 
 | Layer | Tools | Role |
@@ -66,6 +69,8 @@ mid-range phone on slow 4G; its performance score varies from run to run, so it 
 - **Performance:** the chart pages need Plotly's full charting library (about 1 MB compressed). Plotly's smaller builds
   leave out the treemap or the maps, which these pages use. On a desktop connection every page shows its first content
   in about 0.5 s.
+- On the live site (Render), the scores are the same: summary page 48 mobile and 87 desktop, Overview 21 and 46,
+  Geography 33 desktop, with 100 for accessibility, best practices and SEO.
 - Details and the fixes Lighthouse led to are in [docs/decisions.md](docs/decisions.md#tests-and-quality-phase-45).
 
 ## Status

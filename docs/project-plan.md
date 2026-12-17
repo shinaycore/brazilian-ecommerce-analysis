@@ -252,3 +252,9 @@ Add a line here after each work session: date, what was done, what's next.
   names on the menu and slider thumbs, and computed contrast fixes in both themes. Accessibility, best practices and SEO
   are 100 (95 on the two AG Grid pages); chart-page performance is limited by Plotly's bundle. Scores in the README.
   **Next:** 4.6 deploy to Render.
+- 2026-12-18: Phase 4.6 done: live at https://olist-dashboard-3fx4.onrender.com/ (Render Blueprint `render.yaml`,
+  free plan, gunicorn 1 worker × 4 threads, dashboard-only requirements, deploys only after CI passes). Checked live:
+  all 8 pages, 102 callback runs over 3 filter cases with 0 failures (median 0.32 s), statistics match the notebooks,
+  Brotli compression works through Render's proxy; Lighthouse matches the local scores. One brief outage (two 502s
+  during the first Lighthouse run) could not be reproduced: memory peaks at 357 MB with 8 callbacks at once and
+  compression is fast, so it was most likely a Render-side restart. **Next:** Phase 5, Power BI.

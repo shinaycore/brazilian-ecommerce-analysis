@@ -113,7 +113,7 @@ Each notebook ends with a **Key findings** cell: 3–5 bullet points, each with 
 - [x] **4.4 Polish:** an insight line on every chart, CSV/PNG export, transitions and skeleton loaders, reduced-motion
   support, phone layout.
 - [x] **4.5 Tests and CI:** pytest (every page loads, main callbacks run), GitHub Actions on every push, Lighthouse score.
-- [ ] **4.6 Deploy to Render** (`gunicorn dashboard.app:server`) and put the live link in the README.
+- [x] **4.6 Deploy to Render** (`gunicorn dashboard.app:server`) and put the live link in the README.
 
 ## Phase 5: Power BI report (`powerbi/olist_executive.pbix`)
 
